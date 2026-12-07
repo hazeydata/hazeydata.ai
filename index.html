@@ -445,6 +445,11 @@
             overflow: hidden;
             max-height: 5.25em;
         }
+        .project-card.k12comp .card-desc {
+            -webkit-line-clamp: 4;
+            line-clamp: 4;
+            max-height: 7em;
+        }
         .project-card .card-tags {
             display: flex;
             flex-wrap: wrap;
@@ -1087,19 +1092,20 @@
                 <span class="card-link">Explore AgentWebIndex <span class="card-link-arrow">→</span></span>
             </a>
 
-            <!-- K12Comp (no link until launch) -->
-            <div class="project-card k12comp">
+            <!-- K12Comp -->
+            <a href="https://k12comp.com/" class="project-card k12comp">
                 <div class="card-header">
                     <div class="card-emoji">🏫</div>
-                    <div class="status-badge soon">Coming Soon</div>
+                    <div class="status-badge live">Live</div>
                 </div>
                 <h3>K12Comp</h3>
-                <p class="card-desc">A sourced database of superintendent contract terms and teacher salary schedules, district by district.</p>
+                <p class="card-desc">New Jersey superintendent contract terms and teacher salary schedules, district by district, each figure linked to its official source.</p>
                 <div class="card-tags">
                     <span class="card-tag">Compensation</span>
                     <span class="card-tag">Official Sources</span>
                 </div>
-            </div>
+                <span class="card-link">Explore K12Comp <span class="card-link-arrow">→</span></span>
+            </a>
 
             <!-- ParkPermits (no link until launch) -->
             <div class="project-card parkpermits">
