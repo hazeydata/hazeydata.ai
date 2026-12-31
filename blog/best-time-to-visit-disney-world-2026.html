@@ -5,9 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Best Time to Visit Walt Disney World in 2026 (Based on Wait Time Data) | Theme Park Crowd Report</title>
     <meta name="description" content="When are the shortest lines at Disney World in 2026? We analyzed wait time data across all four parks to find the best and worst weeks to visit.">
-    <link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="../assets/icon-180.png">
-    <meta name="theme-color" content="#0a1628">
     <link rel="canonical" href="https://hazeydata.ai/blog/best-time-to-visit-disney-world-2026.html">
 
     <!-- Open Graph -->
@@ -24,84 +21,36 @@
     <meta name="twitter:description" content="When are the shortest lines at Disney World in 2026? We analyzed wait time data across all four parks to find the best and worst weeks to visit.">
     <meta name="twitter:image" content="https://hazeydata.ai/assets/banner.jpg">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../styles.css?v=20260312">
-    <link rel="stylesheet" href="blog.css?v=20260312">
-    <style>
-        .wti-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 1.5rem 0;
-            font-size: 0.9rem;
-        }
-        .wti-table th {
-            background: rgba(60, 120, 210, 0.15);
-            color: var(--mid-blue);
-            font-weight: 600;
-            padding: 0.75rem 1rem;
-            text-align: left;
-            border-bottom: 2px solid var(--border);
-        }
-        .wti-table td {
-            padding: 0.65rem 1rem;
-            color: var(--text-secondary);
-            border-bottom: 1px solid var(--border);
-        }
-        .wti-table tr:last-child td {
-            border-bottom: none;
-        }
-        .wti-table tr:hover td {
-            background: rgba(60, 120, 210, 0.05);
-        }
-        .wti-low { color: #22c55e; font-weight: 600; }
-        .wti-mid { color: #f59e0b; font-weight: 600; }
-        .wti-high { color: #ef4444; font-weight: 600; }
-        .verdict-box {
-            background: rgba(60, 120, 210, 0.08);
-            border-left: 4px solid var(--mid-blue);
-            padding: 1.25rem 1.5rem;
-            margin: 1.5rem 0;
-            border-radius: 0 8px 8px 0;
-        }
-        .verdict-box strong {
-            color: var(--mid-blue);
-        }
-        .month-section {
-            margin-top: 2rem;
-        }
-        @media (max-width: 768px) {
-            .wti-table { font-size: 0.8rem; }
-            .wti-table th, .wti-table td { padding: 0.5rem 0.6rem; }
-        }
-    </style>
+<meta name="theme-color" content="#FBF8F2">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/tpcr-icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/tpcr-icon-180.png">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/theme-park-crowd-report/tpcr-daylight.css">
+<link rel="stylesheet" href="/theme-park-crowd-report/blog/blog.css">
 </head>
 <body>
     <section class="hero blog-hero">
         <div class="hero-bg"></div>
-        <nav class="nav">
-            <div class="nav-logo">
-                <a href="/"><img src="../assets/icon.jpg" alt="TPCR" class="nav-icon"></a>
-                <a href="/" class="nav-title">Theme Park Crowd Report</a>
-            </div>
-            <button class="nav-hamburger" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')" aria-label="Menu">
-                <span></span><span></span><span></span>
-            </button>
-            <div class="nav-links">
-                <a href="/">Home</a>
-                <a href="/blog/">Blog</a>
-                <a href="/pricing.html">Pricing</a>
-                <a href="https://discord.gg/2Estr7sbP7" class="btn btn-sm" target="_blank">Join Discord</a>
-            </div>
-        </nav>
+        <a class="skip" href="#main">Skip to content</a>
+<header class="tp-header">
+  <div class="wrap tp-header-in">
+    <a class="tp-brand" href="/theme-park-crowd-report/">
+      <img src="/assets/tpcr-icon-32.png" alt="" width="32" height="32">
+      <span>Theme Park Crowd Report</span>
+    </a>
+    <nav class="tp-nav" aria-label="Theme Park Crowd Report">
+      <a href="/theme-park-crowd-report/">Overview</a><a href="/theme-park-crowd-report/year-view">Year view</a><a href="/theme-park-crowd-report/trip-planner">Trip Planner</a><a href="/theme-park-crowd-report/pricing">Pricing</a><a href="/theme-park-crowd-report/blog/" aria-current="page">Blog</a><a href="https://discord.gg/2Estr7sbP7" target="_blank" rel="noopener">Discord</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
         <div class="hero-content">
             <h1>Blog</h1>
             <p>Data-driven insights on theme park crowds, wait times, and trip planning.</p>
         </div>
     </section>
 
-    <div class="blog-container">
+    <div class="blog-container legacy-blog">
         <a href="/blog/" class="blog-back">← All posts</a>
 
         <article class="blog-post">
@@ -140,7 +89,7 @@
 
             <p>Here's how each month looks across all four parks. WTI is averaged across Magic Kingdom, EPCOT, Hollywood Studios, and Animal Kingdom.</p>
 
-            <table class="wti-table">
+            <div class="table-scroll"><table class="wti-table">
                 <thead>
                     <tr>
                         <th>Month</th>
@@ -200,13 +149,13 @@
                         <td>First two weeks are great. Christmas week is brutal.</td>
                     </tr>
                 </tbody>
-            </table>
+            </table></div>
 
             <h3>The 5 Best Weeks to Visit in 2026</h3>
 
             <p>These are the five weeks with the lowest average WTI across all four Walt Disney World parks:</p>
 
-            <table class="wti-table">
+            <div class="table-scroll"><table class="wti-table">
                 <thead>
                     <tr>
                         <th>Week</th>
@@ -247,13 +196,13 @@
                         <td>Halloween Party season begins but crowds stay low.</td>
                     </tr>
                 </tbody>
-            </table>
+            </table></div>
 
             <h3>The 5 Worst Weeks to Visit in 2026</h3>
 
             <p>These are the five weeks with the highest average WTI — the busiest, longest-wait weeks of the year:</p>
 
-            <table class="wti-table">
+            <div class="table-scroll"><table class="wti-table">
                 <thead>
                     <tr>
                         <th>Week</th>
@@ -294,13 +243,13 @@
                         <td>Post-Easter lull but still well above average.</td>
                     </tr>
                 </tbody>
-            </table>
+            </table></div>
 
             <h3>Park-by-Park: Which Park Is Least Crowded When?</h3>
 
             <p>Not all parks follow the same pattern. Here's the average monthly WTI for each Walt Disney World park:</p>
 
-            <table class="wti-table">
+            <div class="table-scroll"><table class="wti-table">
                 <thead>
                     <tr>
                         <th>Month</th>
@@ -375,7 +324,7 @@
                         <td class="wti-low">13.3</td>
                     </tr>
                 </tbody>
-            </table>
+            </table></div>
 
             <p><strong>Key takeaways:</strong></p>
             <ul>
@@ -421,7 +370,7 @@
 
             <p><em>This article is updated periodically as new forecast data becomes available. Last updated: March 12, 2026.</em></p>
 
-            <p class="data-sources" style="font-size:0.85rem;color:var(--text-muted);margin-top:2rem;padding-top:1.25rem;border-top:1px solid var(--border);">📡 <strong style="color:var(--text-secondary);">Data Sources</strong> — Our models are trained on data from <a href="https://touringplans.com" target="_blank" style="color:var(--mid-blue);">TouringPlans</a>, <a href="https://queue-times.com" target="_blank" style="color:var(--mid-blue);">Queue-Times</a>, and <a href="https://www.thrill-data.com" target="_blank" style="color:var(--mid-blue);">Thrill-Data</a>. The models, techniques, and predictions are entirely our own.</p>
+            <p class="data-sources" style="font-size:0.85rem;color:var(--ink-3);margin-top:2rem;padding-top:1.25rem;border-top:1px solid var(--border);">📡 <strong style="color:var(--ink-2);">Data Sources</strong> — Our models are trained on data from <a href="https://touringplans.com" target="_blank" style="color:var(--teal);">TouringPlans</a>, <a href="https://queue-times.com" target="_blank" style="color:var(--teal);">Queue-Times</a>, and <a href="https://www.thrill-data.com" target="_blank" style="color:var(--teal);">Thrill-Data</a>. The models, techniques, and predictions are entirely our own.</p>
             <p class="author-sig">Written by Fred Hazelton — independent theme park data analyst, former TouringPlans statistician, and the person behind <a href="https://hazeydata.ai">hazeydata.ai</a>.</p>
         </article>
 
@@ -438,23 +387,29 @@
         </div>
     </div>
 
-    <footer class="blog-footer">
-        <div class="footer-content">
-            <div class="footer-brand">
-                <img src="../assets/icon.jpg" alt="" class="footer-icon">
-                <span>Theme Park Crowd Report</span>
-            </div>
-            <div class="footer-links">
-                <a href="/">Home</a>
-                <a href="/blog/">Blog</a>
-                <a href="/pricing.html">Pricing</a>
-                <a href="/bio.html">About</a>
-                <a href="https://discord.gg/2Estr7sbP7" target="_blank">Discord</a>
-                <a href="https://x.com/HazeyDataFred" target="_blank">Twitter</a>
-                <a href="mailto:fred@hazeydata.ai">Contact</a>
-            </div>
-            <p class="footer-copy">© 2026 hazeydata.ai</p>
-        </div>
-    </footer>
+    </main>
+<footer class="tp-footer">
+  <div class="wrap tp-footer-in">
+    <a class="tp-footer-brand" href="/theme-park-crowd-report/">
+      <img src="/assets/tpcr-icon-32.png" alt="" width="28" height="28">
+      <span>Theme Park Crowd Report</span>
+    </a>
+    <nav class="tp-footer-nav" aria-label="Footer">
+      <a href="/theme-park-crowd-report/">Overview</a>
+      <a href="/theme-park-crowd-report/year-view">Year view</a>
+      <a href="/theme-park-crowd-report/trip-planner">Trip Planner</a>
+      <a href="/theme-park-crowd-report/pricing">Pricing</a>
+      <a href="/theme-park-crowd-report/blog/">Blog</a>
+      <a href="/theme-park-crowd-report/bio">About</a>
+      <a href="/theme-park-crowd-report/contact">Contact</a>
+      <a href="/theme-park-crowd-report/api">API Access</a>
+      <a href="https://discord.gg/2Estr7sbP7" target="_blank" rel="noopener">Discord</a>
+      <a href="https://x.com/HazeyDataFred" target="_blank" rel="noopener">@HazeyDataFred</a>
+      <a href="mailto:fred@hazeydata.ai">Email</a>
+      <a href="/">HazeyData Hub</a>
+    </nav>
+    <p class="fine">© 2026 HazeyData — Fred Hazelton. All rights reserved.</p>
+  </div>
+</footer>
 </body>
 </html>

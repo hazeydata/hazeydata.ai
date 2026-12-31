@@ -5,9 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>A New Metric to Track Theme Park Crowds | Theme Park Crowd Report</title>
     <meta name="description" content="Introducing the Wait Time Index — a new way to measure theme park crowds using real wait time data instead of arbitrary 1-to-10 scales.">
-    <link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="../assets/icon-180.png">
-    <meta name="theme-color" content="#0a1628">
     <link rel="canonical" href="https://hazeydata.ai/blog/new-metric.html">
 
     <!-- Open Graph -->
@@ -24,37 +21,36 @@
     <meta name="twitter:description" content="Introducing the Wait Time Index — a new way to measure theme park crowds using real wait time data.">
     <meta name="twitter:image" content="https://hazeydata.ai/assets/banner.jpg">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../styles.css?v=20260310">
-    <link rel="stylesheet" href="blog.css?v=20260310">
+<meta name="theme-color" content="#FBF8F2">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/tpcr-icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/tpcr-icon-180.png">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/theme-park-crowd-report/tpcr-daylight.css">
+<link rel="stylesheet" href="/theme-park-crowd-report/blog/blog.css">
 </head>
 <body>
     <section class="hero blog-hero">
         <div class="hero-bg"></div>
-        <nav class="nav">
-            <div class="nav-logo">
-                <a href="/"><img src="../assets/icon.jpg" alt="TPCR" class="nav-icon"></a>
-                <a href="/" class="nav-title">Theme Park Crowd Report</a>
-            </div>
-            <button class="nav-hamburger" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')" aria-label="Menu">
-                <span></span><span></span><span></span>
-            </button>
-            <div class="nav-links">
-                <a href="/">Home</a>
-                <a href="/blog/">Blog</a>
-                <a href="/pricing.html">Pricing</a>
-                <a href="https://discord.gg/2Estr7sbP7" class="btn btn-sm" target="_blank">Join Discord</a>
-            </div>
-        </nav>
+        <a class="skip" href="#main">Skip to content</a>
+<header class="tp-header">
+  <div class="wrap tp-header-in">
+    <a class="tp-brand" href="/theme-park-crowd-report/">
+      <img src="/assets/tpcr-icon-32.png" alt="" width="32" height="32">
+      <span>Theme Park Crowd Report</span>
+    </a>
+    <nav class="tp-nav" aria-label="Theme Park Crowd Report">
+      <a href="/theme-park-crowd-report/">Overview</a><a href="/theme-park-crowd-report/year-view">Year view</a><a href="/theme-park-crowd-report/trip-planner">Trip Planner</a><a href="/theme-park-crowd-report/pricing">Pricing</a><a href="/theme-park-crowd-report/blog/" aria-current="page">Blog</a><a href="https://discord.gg/2Estr7sbP7" target="_blank" rel="noopener">Discord</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
         <div class="hero-content">
             <h1>Blog</h1>
             <p>Data-driven insights on theme park crowds, wait times, and trip planning.</p>
         </div>
     </section>
 
-    <div class="blog-container">
+    <div class="blog-container legacy-blog">
         <a href="/blog/" class="blog-back">← All posts</a>
 
         <article class="blog-post">
@@ -140,7 +136,7 @@
                 <p>Explore the data at <a href="https://hazeydata.ai" class="cta-link">hazeydata.ai</a> or <a href="https://discord.gg/2Estr7sbP7" target="_blank" class="cta-link">join the Discord</a> for free daily forecasts.</p>
             </div>
 
-            <p class="data-sources" style="font-size:0.85rem;color:var(--text-muted);margin-top:2rem;padding-top:1.25rem;border-top:1px solid var(--border);">📡 <strong style="color:var(--text-secondary);">Data Sources</strong> — Our models are trained on data from <a href="https://touringplans.com" target="_blank" style="color:var(--mid-blue);">TouringPlans</a>, <a href="https://queue-times.com" target="_blank" style="color:var(--mid-blue);">Queue-Times</a>, and <a href="https://www.thrill-data.com" target="_blank" style="color:var(--mid-blue);">Thrill-Data</a>. The models, techniques, and predictions are entirely our own.</p>
+            <p class="data-sources" style="font-size:0.85rem;color:var(--ink-3);margin-top:2rem;padding-top:1.25rem;border-top:1px solid var(--border);">📡 <strong style="color:var(--ink-2);">Data Sources</strong> — Our models are trained on data from <a href="https://touringplans.com" target="_blank" style="color:var(--teal);">TouringPlans</a>, <a href="https://queue-times.com" target="_blank" style="color:var(--teal);">Queue-Times</a>, and <a href="https://www.thrill-data.com" target="_blank" style="color:var(--teal);">Thrill-Data</a>. The models, techniques, and predictions are entirely our own.</p>
             <p class="author-sig">Fred Hazelton is an independent theme park data analyst and former TouringPlans statistician. He builds tools that help people make smarter trip planning decisions using real wait time data and comprehensive visualization.</p>
         </article>
 
@@ -154,23 +150,29 @@
         </div>
     </div>
 
-    <footer class="blog-footer">
-        <div class="footer-content">
-            <div class="footer-brand">
-                <img src="../assets/icon.jpg" alt="" class="footer-icon">
-                <span>Theme Park Crowd Report</span>
-            </div>
-            <div class="footer-links">
-                <a href="/">Home</a>
-                <a href="/blog/">Blog</a>
-                <a href="/pricing.html">Pricing</a>
-                <a href="/bio.html">About</a>
-                <a href="https://discord.gg/2Estr7sbP7" target="_blank">Discord</a>
-                <a href="https://x.com/HazeyDataFred" target="_blank">Twitter</a>
-                <a href="mailto:fred@hazeydata.ai">Contact</a>
-            </div>
-            <p class="footer-copy">© 2026 hazeydata.ai</p>
-        </div>
-    </footer>
+    </main>
+<footer class="tp-footer">
+  <div class="wrap tp-footer-in">
+    <a class="tp-footer-brand" href="/theme-park-crowd-report/">
+      <img src="/assets/tpcr-icon-32.png" alt="" width="28" height="28">
+      <span>Theme Park Crowd Report</span>
+    </a>
+    <nav class="tp-footer-nav" aria-label="Footer">
+      <a href="/theme-park-crowd-report/">Overview</a>
+      <a href="/theme-park-crowd-report/year-view">Year view</a>
+      <a href="/theme-park-crowd-report/trip-planner">Trip Planner</a>
+      <a href="/theme-park-crowd-report/pricing">Pricing</a>
+      <a href="/theme-park-crowd-report/blog/">Blog</a>
+      <a href="/theme-park-crowd-report/bio">About</a>
+      <a href="/theme-park-crowd-report/contact">Contact</a>
+      <a href="/theme-park-crowd-report/api">API Access</a>
+      <a href="https://discord.gg/2Estr7sbP7" target="_blank" rel="noopener">Discord</a>
+      <a href="https://x.com/HazeyDataFred" target="_blank" rel="noopener">@HazeyDataFred</a>
+      <a href="mailto:fred@hazeydata.ai">Email</a>
+      <a href="/">HazeyData Hub</a>
+    </nav>
+    <p class="fine">© 2026 HazeyData — Fred Hazelton. All rights reserved.</p>
+  </div>
+</footer>
 </body>
 </html>

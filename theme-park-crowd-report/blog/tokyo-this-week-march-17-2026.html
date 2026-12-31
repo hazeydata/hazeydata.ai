@@ -190,25 +190,5 @@
   </div>
 </footer>
 
-    <script>
-        // Sticky nav
-        const nav = document.getElementById('blogNav');
-        window.addEventListener('scroll', () => {
-            nav.classList.toggle('scrolled', window.scrollY > 40);
-        });
-        // Hamburger
-        const hamburger = document.getElementById('blogHamburger');
-        const navLinks = document.getElementById('blogNavLinks');
-        hamburger.addEventListener('click', () => {
-            hamburger.classList.toggle('open');
-            navLinks.classList.toggle('open');
-        });
-        navLinks.querySelectorAll('a').forEach(a => {
-            a.addEventListener('click', () => {
-                hamburger.classList.remove('open');
-                navLinks.classList.remove('open');
-            });
-        });
-    </script>
 </body>
 </html>

@@ -23,6 +23,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body {
   margin: 0;
@@ -490,7 +491,7 @@ p { margin: 0; text-wrap: pretty; }
   cursor: default;
 }
 .mc.empty { background: transparent; border-color: transparent; }
-.mc.none { background: var(--chip-bg); color: var(--ink-3); opacity: 0.45; }
+.mc.none { background: transparent; color: var(--ink-2); border: 1px dashed #756D60; opacity: 1; cursor: default; }
 .mc[data-date] { cursor: pointer; }
 .mc[data-date]:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
 .yv-detail {

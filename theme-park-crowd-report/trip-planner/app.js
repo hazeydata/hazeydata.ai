@@ -316,7 +316,7 @@ function applyConfigMode() {
 
   // Show "Try test checkout" ONLY in internal preview builds (TPCR_PREVIEW=1).
   if (testWrap) {
-    testWrap.hidden = !TRIP_PLANNER_CONFIG.previewCheckout;
+    testWrap.hidden = TRIP_PLANNER_CONFIG.previewCheckout !== true;
   }
 }
 
