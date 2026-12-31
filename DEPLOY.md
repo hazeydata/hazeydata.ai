@@ -18,6 +18,10 @@ git push
 # done — check https://hazeydata.ai in ~30 seconds
 ```
 
+## Scheduled blog posts
+
+`.github/workflows/publish-scheduled.yml` runs daily at 10:00 UTC and can also be started manually on `master`. It runs `.github/scripts/publish_scheduled.py`, which moves posts in `scheduled/` whose `publish_date` is today or earlier. If nothing is due, it pushes nothing and opens no pull request. Otherwise it pushes the `scheduled-publish` branch and opens a pull request into `master`, or updates the one already open. Merge that pull request as a person to publish and deploy the posts. The workflow never writes to `master`. Opening the pull request needs the repository setting "Allow GitHub Actions to create and approve pull requests".
+
 ## What Gets Published
 
 Only `dist/` is deployed, never the repo root. `scripts/build-public-site.sh [out_dir]` builds `dist/` (gitignored) from `git ls-files`, so untracked files never ship. It excludes `.wrangler/`, `.github/`, `scripts/`, `docs/` (any depth), `tests/`, `migrations/`, `functions/`, `node_modules/`, `scheduled/`, `*.md`, `package*.json`, and dotfiles. `functions/` is compiled by wrangler from the repo root, not served as assets.
