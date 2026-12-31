@@ -35,6 +35,18 @@ def number(v):
     return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
 
 
+def exporter_week(week, start, today):
+    # The exporter keys weeks by Monday and keeps only weeks with at least
+    # five days inside the 381-day forecast window. On Tuesday and Wednesday
+    # this includes the current week, whose Monday is before today.
+    if week != start.isoformat() or start.weekday() != 0:
+        return False
+    last = today + timedelta(days=DAYS - 1)
+    first_day = max(start, today)
+    last_day = min(start + timedelta(days=6), last)
+    return (last_day - first_day).days + 1 >= 5
+
+
 def check_park(park, data, today):
     where = park
     if not isinstance(data, dict) or list(data) != TOP_KEYS:
@@ -59,14 +71,15 @@ def check_park(park, data, today):
     peaks = data["headliner_peaks"]
     if not isinstance(peaks, dict) or not peaks:
         return errors + [f"{where}: headliner_peaks missing or empty"]
-    last = today + timedelta(days=DAYS - 1)
+    if len(peaks) > 5:
+        errors.append(f"{where}: expected at most 5 headliner weeks, got {len(peaks)}")
     for week, rides in peaks.items():
         try:
             start = date.fromisoformat(week)
         except (TypeError, ValueError):
             errors.append(f"{where}: headliner week {week!r} is not a date")
             continue
-        if not today <= start <= last:
+        if not exporter_week(week, start, today):
             errors.append(f"{where}: headliner week {week} outside the forecast window")
         if not isinstance(rides, list) or len(rides) != 3:
             errors.append(f"{where}: headliner week {week} does not list 3 rides")

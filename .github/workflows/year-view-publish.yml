@@ -5,6 +5,16 @@ name: Year-view publish check
 # into master. It never merges and never pushes. Merging the pull request is
 # what publishes, and stays manual until Fred approves automatic merging.
 # Pull requests from year-view-publish get the same checks; other pull requests are skipped.
+#
+# Required before enabling (not set up by this change; needs Fred's OK through chief):
+# - The Mac Mini needs a fine-grained GitHub token limited to hazeydata/hazeydata.ai,
+#   with Contents: read and write (and the default Metadata: read-only), stored on
+#   the Mini for this job only.
+# - A GitHub ruleset on master must require pull requests, block force pushes and
+#   deletions, and have no bypass for this token, because the token itself cannot
+#   be limited to one branch.
+# - The repo setting "Allow GitHub Actions to create and approve pull requests"
+#   must be enabled so this workflow can open pull requests.
 
 on:
   push:
