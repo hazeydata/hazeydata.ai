@@ -1,0 +1,54 @@
+name: Year-view publish check
+
+# Staged path for the Mac Mini's daily year-view JSON. The Mini pushes the
+# branch year-view-publish; this workflow checks it and opens a pull request
+# into master. It never merges and never pushes. Merging the pull request is
+# what publishes, and stays manual until Fred approves automatic merging.
+# Pull requests from year-view-publish get the same checks; other pull requests are skipped.
+
+on:
+  push:
+    branches: [year-view-publish]
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.event_name == 'push' || github.head_ref == 'year-view-publish'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Only the 24 year-view files may change
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || 'origin/master' }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          git fetch --no-tags origin master
+          python3 scripts/check_year_view_publish.py diff --base "$BASE" --head "$HEAD"
+
+      - name: Year-view data is complete, current and in range
+        run: python3 scripts/check_year_view_publish.py data
+
+      - name: Open a pull request for the publish branch
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(gh pr list --repo "$GITHUB_REPOSITORY" --head year-view-publish --base master --state open --json number --jq '.[].number')" ]; then
+            gh pr create --repo "$GITHUB_REPOSITORY" --base master --head year-view-publish \
+              --title "data(tpcr): daily year-view refresh" \
+              --body "Automated year-view data refresh from the Mac Mini. Only the 24 year-view JSON files change. Review, then merge to publish."
+          else
+            echo "Pull request already open."
+          fi
