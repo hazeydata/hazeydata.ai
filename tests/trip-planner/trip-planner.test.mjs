@@ -18,15 +18,22 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const cutoffsJson = JSON.parse(
   fs.readFileSync(path.join(ROOT, 'theme-park-crowd-report/trip-planner/cutoffs-365d.json'), 'utf8')
 );
-const cutoffsByPark = Object.fromEntries(cutoffsJson.parks.map((p) => [p.code, p]));
+const distsJson = JSON.parse(
+  fs.readFileSync(path.join(ROOT, 'theme-park-crowd-report/year-view-data/distributions.json'), 'utf8')
+);
+const cutoffsByPark = Object.fromEntries(
+  cutoffsJson.parks.map((p) => [p.code, { ...p, ...(distsJson[p.code] || {}) }])
+);
 
-test('classifyWti applies equal-count thirds and tie rule (value == cutoff is typical)', () => {
-  const ep = cutoffsByPark.EP; // q33_3 = 19.8, q66_7 = 22.5
-  assert.equal(classifyWti(19.0, ep), 'quiet');
-  assert.equal(classifyWti(19.8, ep), 'typical'); // exact lower cutoff -> typical
-  assert.equal(classifyWti(22.5, ep), 'typical'); // exact upper cutoff -> typical
-  assert.equal(classifyWti(22.6, ep), 'busy');
-  assert.equal(classifyWti(null, ep), null);
+test('classifyWti applies the six live year-view crowd labels from distributions.json', () => {
+  const mk = cutoffsByPark.MK; // p5=10.3, p25=14.1, median=16.9, p75=19.7, p95=23.7
+  assert.equal(classifyWti(mk.p5, mk), 'Shortest waits');
+  assert.equal(classifyWti(mk.p25, mk), 'Short waits');
+  assert.equal(classifyWti(mk.median, mk), 'Below average');
+  assert.equal(classifyWti(mk.p75, mk), 'Moderate waits');
+  assert.equal(classifyWti(mk.p95, mk), 'Long waits');
+  assert.equal(classifyWti(mk.p95 + 1, mk), 'Very long waits');
+  assert.equal(classifyWti(null, mk), null);
 });
 
 test('computeTripView marks best day at 0.1 min precision, marks all ties, and handles missing data', () => {
@@ -185,18 +192,15 @@ test('Trip Planner HTML has no price other than $29.99/yr, no {{...}} placeholde
   assert.equal(pricingHtml.includes('/theme-park-crowd-report/trip-planner'), true);
 });
 
-test('both pricing pages and every pricing alias retire the old plans', () => {
-  const redirects = new Map(fs.readFileSync(path.join(ROOT, '_redirects'), 'utf8').split('\n')
-    .map((l) => l.trim().split(/\s+/)).filter((a) => a.length === 3).map(([from, to, code]) => [from, { to, code }]));
-  for (const alias of ['/pricing', '/pricing/', '/pricing.html', '/theme-park-crowd-report/pricing', '/theme-park-crowd-report/pricing.html']) {
-    const r = redirects.get(alias);
-    assert.ok(r, alias);
-    assert.equal(r.code, '301', alias);
-    assert.match(r.to, /^\/theme-park-crowd-report\/trip-planner\/?$/);
-  }
+test('both pricing pages show only the $29.99/yr plan and retire old tiers and MAE', () => {
   for (const file of ['pricing.html', 'theme-park-crowd-report/pricing.html']) {
     const html = fs.readFileSync(path.join(ROOT, file), 'utf8');
-    assert.doesNotMatch(html, /\$\d|Explorer|Pro Planner/);
-    assert.match(html, /\/theme-park-crowd-report\/trip-planner/);
+    assert.doesNotMatch(html, /\$4\.99|\$9\.99|Explorer|Pro Planner|Free forever|MAE|50% off/i);
+    assert.match(html, /\$29\.99/);
+    assert.match(html, /Join the waitlist/);
   }
+  const apiHtml = fs.readFileSync(path.join(ROOT, 'theme-park-crowd-report/api.html'), 'utf8');
+  assert.match(apiHtml, /Developer/);
+  assert.match(apiHtml, /Business/);
+  assert.match(apiHtml, /Enterprise/);
 });

@@ -84,10 +84,16 @@ function todayIsoUtc() {
 }
 
 async function loadCutoffs() {
-  const res = await fetch('./cutoffs-365d.json');
+  const [res, distRes] = await Promise.all([
+    fetch('./cutoffs-365d.json'),
+    fetch(`${TRIP_PLANNER_CONFIG.yearViewDataBase}/distributions.json`).catch(() => null),
+  ]);
   if (!res.ok) throw new Error('Could not load park cutoffs.');
   cutoffsMeta = await res.json();
-  cutoffsByPark = Object.fromEntries(cutoffsMeta.parks.map((p) => [p.code, p]));
+  const dists = distRes && distRes.ok ? await distRes.json().catch(() => ({})) : {};
+  cutoffsByPark = Object.fromEntries(
+    cutoffsMeta.parks.map((p) => [p.code, { ...p, ...(dists[p.code] || {}) }])
+  );
 }
 
 async function loadParkForecast(code) {
@@ -223,7 +229,7 @@ async function updatePlanner() {
           days: parkRows.map((r) => ({ date: r.date, wti: r.forecast_value })),
         };
       });
-      viewCutoffs = { ...cutoffsByPark, ...example.cutoffs };
+      viewCutoffs = cutoffsByPark;
     } else {
       datasets = await Promise.all(parks.map((code) => loadParkForecast(code)));
     }

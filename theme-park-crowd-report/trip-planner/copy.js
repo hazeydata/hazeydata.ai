@@ -1,4 +1,4 @@
-// Swappable copy slots — TPCR Trip Planner v2 copy packet.
+// Swappable copy slots — TPCR Trip Planner v3 copy packet (six live year-view labels).
 // Render all public strings word for word. No {{...}} placeholders; no prices other than $29.99/yr.
 export const TRIP_PLANNER_COPY = {
   hero: {
@@ -11,7 +11,7 @@ export const TRIP_PLANNER_COPY = {
     heading: 'How the preview will work',
     steps: [
       'Pick your trip dates and parks.',
-      'See the forecast WTI for each park each day, labelled quiet, typical or busy for that park.',
+      'See the forecast WTI for each park each day, with a label from Shortest waits to Very long waits.',
       'Peek at the paid Trip Planner answer, then join the waitlist.',
     ],
   },
@@ -43,7 +43,7 @@ export const TRIP_PLANNER_COPY = {
   faq: [
     {
       q: 'What is WTI?',
-      a: "WTI, our Wait Time Index, is the average actual wait, in minutes, across a park's operating attractions that day. Each day is labelled quiet, typical or busy, comparing that park with its own most recent 365 days of actual daily WTI. A value right on a cutoff is typical.",
+      a: "WTI, our Wait Time Index, is the average actual wait, in minutes, across a park's operating attractions that day. Each day gets one of six labels, from shortest to longest waits, by comparing its forecast WTI with that park's historical daily WTI. Shortest waits · Short waits · Below average · Moderate waits · Long waits · Very long waits.",
     },
     {
       q: 'Which park should I do on which day?',
@@ -69,7 +69,7 @@ export const TRIP_PLANNER_COPY = {
   },
   closingLine: 'Questions about your dates? Ask us in the Discord. Built by me and my AI bots.',
   emptyStates: {
-    noDates: "Pick your dates and parks. We'll show the forecast for each day and each park's best day.",
+    noDates: "Pick your dates and parks. We'll show the forecast for each day.",
     noParks: 'Now pick your parks. You can pick more than one.',
     invalidRange: 'Your end date comes before your start date. Swap them and try again.',
     outOfRange: 'Forecasts are not available for those dates.',

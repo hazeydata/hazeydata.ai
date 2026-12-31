@@ -14,11 +14,21 @@ export function roundTenth(value) {
  */
 export function classifyWti(value, cutoffs) {
   if (value === null || value === undefined || Number.isNaN(Number(value))) return null;
-  if (!cutoffs) return 'typical';
   const v = Number(value);
-  if (v < cutoffs.q33_3) return 'quiet';
-  if (v > cutoffs.q66_7) return 'busy';
-  return 'typical';
+  if (cutoffs && typeof cutoffs.p5 === 'number' && typeof cutoffs.p25 === 'number' &&
+      typeof cutoffs.median === 'number' && typeof cutoffs.p75 === 'number' && typeof cutoffs.p95 === 'number') {
+    if (v <= cutoffs.p5) return 'Shortest waits';
+    if (v <= cutoffs.p25) return 'Short waits';
+    if (v <= cutoffs.median) return 'Below average';
+    if (v <= cutoffs.p75) return 'Moderate waits';
+    if (v <= cutoffs.p95) return 'Long waits';
+    return 'Very long waits';
+  }
+  if (v <= 15) return 'Short waits';
+  if (v <= 22) return 'Below average';
+  if (v <= 28) return 'Moderate waits';
+  if (v <= 34) return 'Long waits';
+  return 'Very long waits';
 }
 
 export function parseIsoDate(iso) {

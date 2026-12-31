@@ -6,6 +6,7 @@
   <title>TPCR Trip Planner — Theme Park Crowd Report | HazeyData.ai</title>
   <meta name="description" content="How busy will it be on your dates? One number tells you: the WTI. Preview the TPCR Trip Planner and join the waitlist." />
   <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#FBF8F2" />
   <meta property="og:title" content="TPCR Trip Planner — Theme Park Crowd Report" />
   <meta property="og:description" content="How busy will it be on your dates? One number tells you: the WTI." />
   <meta property="og:type" content="website" />
@@ -13,41 +14,46 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/tpcr-icon-32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/tpcr-icon-180.png" />
   <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="/theme-park-crowd-report/tpcr-daylight.css" />
   <link rel="stylesheet" href="./trip-planner.css" />
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Skip to content</a>
+  <a href="#main-content" class="skip">Skip to content</a>
 
-  <nav class="tp-nav" aria-label="Theme Park Crowd Report navigation">
-    <div class="tp-nav-inner">
+  <header class="tp-header">
+    <div class="wrap tp-header-in">
       <a href="/theme-park-crowd-report/" class="tp-brand">
-        <img src="/assets/tpcr-icon-32.png" alt="Theme Park Crowd Report icon" width="28" height="28" />
+        <img src="/assets/tpcr-icon-32.png" alt="" width="32" height="32" />
         <span>Theme Park Crowd Report</span>
       </a>
-      <div class="tp-nav-links">
+      <nav class="tp-nav" aria-label="Theme Park Crowd Report">
         <a href="/theme-park-crowd-report/">Overview</a>
-        <a href="/theme-park-crowd-report/year-view.html">Year View</a>
+        <a href="/theme-park-crowd-report/year-view">Year view</a>
         <a href="/theme-park-crowd-report/trip-planner" aria-current="page">Trip Planner</a>
+        <a href="/theme-park-crowd-report/pricing">Pricing</a>
+        <a href="/theme-park-crowd-report/blog/">Blog</a>
         <a href="https://discord.gg/2Estr7sbP7" target="_blank" rel="noopener">Discord</a>
-      </div>
+      </nav>
     </div>
-  </nav>
+  </header>
 
-  <main id="main-content" class="tp-main">
+  <main id="main-content" class="wrap tp-main">
     <!-- 1. Hero -->
-    <section class="tp-hero" aria-labelledby="hero-heading" data-copy-slot="hero">
-      <div class="tp-hero-inner">
+    <section class="hero hero-single" aria-labelledby="hero-heading" data-copy-slot="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Trip Planner · Coming January 2027</p>
         <h1 id="hero-heading">How busy will it be on your dates? One number tells you: the WTI.</h1>
-        <p class="tp-hero-subhead">WTI is the average actual wait, in minutes, across a park's operating attractions that day.</p>
-        <div class="tp-hero-actions">
+        <p class="lede">WTI is the average actual wait, in minutes, across a park's operating attractions that day.</p>
+        <div class="cta-row">
           <a id="hero-cta" href="#waitlist" class="btn btn-primary">Join the waitlist</a>
         </div>
+        <p class="fine">Joining the waitlist won't start a paid plan.</p>
       </div>
     </section>
 
-    <!-- Interactive WTI Planner (WTI leads the view) -->
+    <!-- Interactive WTI Planner -->
     <section class="tp-planner-section" aria-label="Trip Planner WTI forecast preview">
-      <div class="tp-controls-card">
+      <div class="card tp-controls-card">
         <div class="tp-controls-grid">
           <div class="tp-field-group">
             <label class="tp-label" for="trip-start">Your trip dates</label>
@@ -70,18 +76,18 @@
         <div id="planner-message" class="tp-inline-msg" role="status" hidden></div>
       </div>
 
-      <!-- Swappable visual slot: Ann's small-multiples WTI chart -->
+      <!-- Swappable visual slot: small-multiples WTI chart -->
       <div data-visual-slot="wti-chart"></div>
 
-      <!-- Swappable visual slot: Paid answer preview (blurred; label sharp) -->
-      <aside class="tp-paid-preview" data-visual-slot="paid-preview" aria-label="Preview of the paid answer" hidden>
+      <!-- Swappable visual slot: Paid answer preview (blurred; label sharp; decorative bars only) -->
+      <aside class="card tp-paid-preview" data-visual-slot="paid-preview" aria-label="Preview of the paid answer" hidden>
         <div class="tp-paid-preview-header">
           <span class="tp-paid-preview-badge">Preview of the paid answer</span>
         </div>
         <div class="tp-paid-blur-wrap">
           <div class="tp-paid-blur-content" data-paid-blur-content aria-hidden="true"></div>
           <div class="tp-paid-blur-overlay">
-            <p>Best park each day, best days, and days to avoid unlock in the paid annual plan.</p>
+            <p>The best park for each day, your best days and days to avoid unlock in the paid annual plan.</p>
             <a href="#waitlist" class="btn btn-primary">Join the waitlist</a>
           </div>
         </div>
@@ -89,21 +95,21 @@
     </section>
 
     <!-- 2. How it works -->
-    <section class="tp-section" aria-labelledby="how-heading" data-copy-slot="how-it-works">
+    <section class="section" aria-labelledby="how-heading" data-copy-slot="how-it-works">
       <h2 id="how-heading">How the preview will work</h2>
-      <ol class="tp-steps">
-        <li><span>Pick your trip dates and parks.</span></li>
-        <li><span>See the forecast WTI for each park each day, labelled quiet, typical or busy for that park.</span></li>
-        <li><span>Peek at the paid Trip Planner answer, then join the waitlist.</span></li>
+      <ol class="steps-grid">
+        <li><span class="step-num" aria-hidden="true">1</span><p>Pick your trip dates and parks.</p></li>
+        <li><span class="step-num" aria-hidden="true">2</span><p>See the forecast WTI for each park each day, with a label from Shortest waits to Very long waits.</p></li>
+        <li><span class="step-num" aria-hidden="true">3</span><p>Peek at the paid Trip Planner answer, then join the waitlist.</p></li>
       </ol>
     </section>
 
     <!-- 3. Free vs paid answer -->
-    <section class="tp-section" aria-labelledby="free-paid-heading" data-copy-slot="free-vs-paid">
+    <section class="section" aria-labelledby="free-paid-heading" data-copy-slot="free-vs-paid">
       <h2 id="free-paid-heading">Free and paid</h2>
-      <p class="tp-section-intro">We're still building the Trip Planner. Here's what we plan to offer.</p>
+      <p class="lede">We're still building the Trip Planner. Here's what we plan to offer.</p>
       <div class="tp-compare-grid">
-        <article class="tp-compare-card">
+        <article class="card tp-compare-card">
           <h3>Free</h3>
           <ul>
             <li>Forecast WTI for each park on each day of your trip</li>
@@ -111,7 +117,7 @@
             <li>A preview of the paid answer</li>
           </ul>
         </article>
-        <article class="tp-compare-card tp-compare-card-paid">
+        <article class="card tp-compare-card tp-compare-card-paid">
           <h3>Paid: one annual plan</h3>
           <ul>
             <li>The best park for each day, your best days and days to avoid, with a one-line reason</li>
@@ -121,16 +127,16 @@
     </section>
 
     <!-- 4. Price block -->
-    <section id="price-block" class="tp-section" aria-labelledby="price-heading" data-copy-slot="price-block">
-      <div class="tp-price-card">
+    <section id="price-block" class="section" aria-labelledby="price-heading" data-copy-slot="price-block">
+      <div class="card price-card">
         <h2 id="price-heading">TPCR Trip Planner</h2>
-        <p class="tp-price-amount">$29.99/yr</p>
-        <p class="tp-price-detail">One paid plan.</p>
+        <p class="price-amount">$29.99/yr</p>
+        <p class="muted">One paid plan.</p>
         <div class="tp-price-actions">
           <a id="price-primary-cta" href="#waitlist" class="btn btn-primary">Join the waitlist</a>
           <div id="test-checkout-wrap" class="tp-test-checkout-wrap" hidden>
-            <button id="test-checkout-btn" type="button" class="btn btn-secondary" style="width:100%">Try test checkout</button>
-            <p class="tp-microcopy">Test checkout only. This won't charge you.</p>
+            <button id="test-checkout-btn" type="button" class="btn btn-secondary">Try test checkout</button>
+            <p class="fine">Test checkout only. This won't charge you.</p>
             <div id="checkout-status" class="tp-inline-msg" role="status" hidden></div>
           </div>
         </div>
@@ -138,26 +144,26 @@
     </section>
 
     <!-- 5. FAQ -->
-    <section class="tp-section" aria-labelledby="faq-heading" data-copy-slot="faq">
+    <section class="section" aria-labelledby="faq-heading" data-copy-slot="faq">
       <h2 id="faq-heading">FAQ</h2>
       <div class="tp-faq-list">
-        <article class="tp-faq-item">
+        <article class="card tp-faq-item">
           <h3>What is WTI?</h3>
-          <p>WTI, our Wait Time Index, is the average actual wait, in minutes, across a park's operating attractions that day. Each day is labelled quiet, typical or busy, comparing that park with its own most recent 365 days of actual daily WTI. A value right on a cutoff is typical.</p>
+          <p>WTI, our Wait Time Index, is the average actual wait, in minutes, across a park's operating attractions that day. Each day gets one of six labels, from shortest to longest waits, by comparing its forecast WTI with that park's historical daily WTI. Shortest waits · Short waits · Below average · Moderate waits · Long waits · Very long waits.</p>
         </article>
-        <article class="tp-faq-item">
+        <article class="card tp-faq-item">
           <h3>Which park should I do on which day?</h3>
           <p>The paid Trip Planner will pick the park with the lowest forecast WTI each day from the parks you choose.</p>
         </article>
-        <article class="tp-faq-item">
+        <article class="card tp-faq-item">
           <h3>How close are your forecasts?</h3>
           <p>Since April 1, 1,022 of 2,938 park-dates landed within 3 minutes of the actual Wait Time Index (34.8%). That covers forecasts made 1 to 14 days ahead, from April 1 through December 6, 2026. Our holiday forecasts have missed badly.</p>
         </article>
-        <article class="tp-faq-item">
+        <article class="card tp-faq-item">
           <h3>When does the Trip Planner launch?</h3>
           <p>Coming January 2027.</p>
         </article>
-        <article class="tp-faq-item">
+        <article class="card tp-faq-item">
           <h3>Can I cancel or get a refund?</h3>
           <p>Cancellation: [TERMS: Fred at go-live] Refunds: [TERMS: Fred at go-live]</p>
         </article>
@@ -165,30 +171,44 @@
     </section>
 
     <!-- 6. Waitlist -->
-    <section id="waitlist" class="tp-section" aria-labelledby="waitlist-heading" data-copy-slot="waitlist">
-      <div class="tp-waitlist-card">
+    <section id="waitlist" class="section" aria-labelledby="waitlist-heading" data-copy-slot="waitlist">
+      <div class="card waitlist-card">
         <h2 id="waitlist-heading">Join the waitlist</h2>
-        <form id="waitlist-form" class="tp-waitlist-form" novalidate>
-          <label for="waitlist-email" class="sr-only">Email address</label>
-          <input id="waitlist-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" class="tp-email-input" />
-          <button id="waitlist-submit" type="submit" class="btn btn-primary">Join the waitlist</button>
+        <form id="waitlist-form" class="wl-form" novalidate>
+          <label for="waitlist-email">Email</label>
+          <div class="wl-row">
+            <input id="waitlist-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+            <button id="waitlist-submit" type="submit" class="btn btn-primary">Join the waitlist</button>
+          </div>
+          <p id="waitlist-microcopy" class="fine">Joining the waitlist won't start a paid plan.</p>
+          <div id="waitlist-status" class="wl-status" role="status" aria-live="polite"></div>
         </form>
-        <p id="waitlist-microcopy" class="tp-microcopy">Joining the waitlist won't start a paid plan.</p>
-        <div id="waitlist-status" class="tp-waitlist-status" role="status" aria-live="polite"></div>
+        <p class="fine">Questions about your dates? Ask us in the <a href="https://discord.gg/2Estr7sbP7" target="_blank" rel="noopener">Discord</a>. Built by me and my AI bots.</p>
       </div>
     </section>
   </main>
 
-  <footer class="tp-footer" data-copy-slot="closing-line">
-    <div class="tp-footer-inner">
-      <p class="tp-closing-line">Questions about your dates? Ask us in the Discord. Built by me and my AI bots.</p>
-      <div class="tp-footer-links">
-        <a href="/theme-park-crowd-report/">Theme Park Crowd Report</a>
-        <a href="/theme-park-crowd-report/year-view.html">Year View</a>
-        <a href="/theme-park-crowd-report/contact.html">Contact</a>
+  <footer class="tp-footer">
+    <div class="wrap tp-footer-in">
+      <a class="tp-footer-brand" href="/theme-park-crowd-report/">
+        <img src="/assets/tpcr-icon-32.png" alt="" width="28" height="28" />
+        <span>Theme Park Crowd Report</span>
+      </a>
+      <nav class="tp-footer-nav" aria-label="Footer">
+        <a href="/theme-park-crowd-report/">Overview</a>
+        <a href="/theme-park-crowd-report/year-view">Year view</a>
+        <a href="/theme-park-crowd-report/trip-planner">Trip Planner</a>
+        <a href="/theme-park-crowd-report/pricing">Pricing</a>
+        <a href="/theme-park-crowd-report/blog/">Blog</a>
+        <a href="/theme-park-crowd-report/bio">About</a>
+        <a href="/theme-park-crowd-report/contact">Contact</a>
+        <a href="/theme-park-crowd-report/api">API Access</a>
         <a href="https://discord.gg/2Estr7sbP7" target="_blank" rel="noopener">Discord</a>
-        <a href="/">HazeyData.ai</a>
-      </div>
+        <a href="https://x.com/HazeyDataFred" target="_blank" rel="noopener">@HazeyDataFred</a>
+        <a href="mailto:fred@hazeydata.ai">Email</a>
+        <a href="/">HazeyData Hub</a>
+      </nav>
+      <p class="fine">© 2026 HazeyData — Fred Hazelton. All rights reserved.</p>
     </div>
   </footer>
 
