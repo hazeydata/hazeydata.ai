@@ -112,29 +112,13 @@ function getSelectedParks() {
   return [...document.querySelectorAll('input[name="park"]:checked')].map((el) => el.value);
 }
 
-function renderPaidPreview(container, view) {
+function renderPaidPreview(container) {
   const blurTarget = container.querySelector('[data-paid-blur-content]');
   if (!blurTarget) return;
-  const lines = [];
-  if (view.overallBestDays.length) {
-    const daysText = view.overallBestDays.map((d) => `${d.dayLabel} (avg WTI ${d.avg.toFixed(1)})`).join(' and ');
-    lines.push(`<p><strong>Best days:</strong> ${daysText}</p>`);
-  }
-  if (view.avoidDay) {
-    lines.push(`<p><strong>Day to avoid:</strong> ${view.avoidDay.dayLabel} (avg WTI ${view.avoidDay.avg.toFixed(1)})</p>`);
-  }
-  if (view.bestParkByDay.length) {
-    const picks = view.bestParkByDay.map((b) => `<li><strong>${b.dayLabel}:</strong> ${b.park_name} — WTI ${b.rounded.toFixed(1)} min (${b.label})</li>`).join('');
-    lines.push(`<p><strong>Best park each day:</strong></p><ul>${picks}</ul>`);
-  }
-  const perParkBest = view.panels
-    .filter((p) => p.bestDays.length)
-    .map((p) => `<li><strong>${p.park_name}:</strong> ${p.bestDays.map((d) => `${d.dayLabel} (${d.rounded.toFixed(1)} min <span style="color:#0072B2;font-weight:700">best</span>)`).join(', ')}</li>`)
-    .join('');
-  if (perParkBest) {
-    lines.push(`<p><strong>Best day per park:</strong></p><ul>${perParkBest}</ul>`);
-  }
-  blurTarget.innerHTML = lines.join('');
+  // Decorative placeholder only; never render the paid answer on the free page.
+  blurTarget.innerHTML = [72, 88, 60, 80, 66].map((w) =>
+    '<div style="height:18px;width:' + w + '%;margin:16px 0;border-radius:4px;background:#999999"></div>'
+  ).join('');
 }
 
 let showingDefaultExample = true;
@@ -157,7 +141,7 @@ async function updatePlanner() {
 
   const params = new URLSearchParams(window.location.search);
   const mockMode = params.get('mock');
-  if (mockMode && MOCK_DATASETS[mockMode]) {
+  if (TRIP_PLANNER_CONFIG.previewCheckout && mockMode && Object.hasOwn(MOCK_DATASETS, mockMode)) {
     const mock = MOCK_DATASETS[mockMode];
     const view = computeTripView({
       rows: mock.rows,
@@ -174,7 +158,7 @@ async function updatePlanner() {
     });
     if (paidSlot) {
       paidSlot.hidden = false;
-      renderPaidPreview(paidSlot, view);
+      renderPaidPreview(paidSlot);
     }
     return;
   }
@@ -274,10 +258,10 @@ async function updatePlanner() {
       return;
     }
 
-    const view = computeTripView({ rows, cutoffsByPark: viewCutoffs, parkOrder: parks, dates });
+    const view = computeTripView({ rows, cutoffsByPark: viewCutoffs, parkOrder: parks, dates, includePaid: false });
     const confidenceLine = selectConfidenceLine(end, useExample ? generated.slice(0, 10) : todayIsoUtc(), TRIP_PLANNER_COPY.freeVsPaid);
 
-    // Free view: show WTI dots + values + quiet/typical/busy; best days stay in Paid preview.
+    // Free view: show WTI dots + values + quiet/typical/busy; no best-day marks or labels.
     renderWtiChart(chartSlot, view, {
       showBest: false,
       confidenceLine,
@@ -290,7 +274,7 @@ async function updatePlanner() {
 
     if (paidSlot) {
       paidSlot.hidden = false;
-      renderPaidPreview(paidSlot, view);
+      renderPaidPreview(paidSlot);
     }
   } catch (err) {
     if (requestId !== plannerRequest) return;

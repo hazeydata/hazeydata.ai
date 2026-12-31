@@ -67,7 +67,7 @@ export function selectConfidenceLine(endDateIso, todayIso, copy) {
  * Best day rule: per park, among non-null days, round each to 0.1, take minimum,
  * mark every day equal to it. If fewer than 2 non-null days, mark no best day.
  */
-export function computeTripView({ rows, cutoffsByPark, parkOrder, dates }) {
+export function computeTripView({ rows, cutoffsByPark, parkOrder, dates, includePaid = true }) {
   const byPark = new Map();
   for (const code of parkOrder) byPark.set(code, []);
   for (const r of rows) {
@@ -97,7 +97,7 @@ export function computeTripView({ rows, cutoffsByPark, parkOrder, dates }) {
       }
     }
 
-    const canMarkBest = validValues.length >= 2;
+    const canMarkBest = includePaid && validValues.length >= 2;
     const minVal = canMarkBest ? Math.min(...validValues) : null;
 
     const days = dates.map((d) => {
@@ -150,7 +150,7 @@ export function computeTripView({ rows, cutoffsByPark, parkOrder, dates }) {
   for (let t = scaleMin; t <= scaleMax; t += step) ticks.push(t);
 
   // Paid-answer summary: best park per day, best overall days, day to avoid.
-  const bestParkByDay = dates.map((d) => {
+  const bestParkByDay = (includePaid ? dates : []).map((d) => {
     let winner = null;
     for (const p of panels) {
       const day = p.days.find((x) => x.date === d);
@@ -162,7 +162,7 @@ export function computeTripView({ rows, cutoffsByPark, parkOrder, dates }) {
     return winner;
   }).filter(Boolean);
 
-  const dayAverages = dates.map((d) => {
+  const dayAverages = (includePaid ? dates : []).map((d) => {
     const vals = panels.map((p) => p.days.find((x) => x.date === d)).filter((x) => x && !x.is_missing);
     if (!vals.length) return null;
     const avg = roundTenth(vals.reduce((s, x) => s + x.rounded, 0) / vals.length);
@@ -173,7 +173,7 @@ export function computeTripView({ rows, cutoffsByPark, parkOrder, dates }) {
   const overallBestDays = sortedByAvg.slice(0, Math.min(2, sortedByAvg.length));
   const avoidDay = sortedByAvg.length > 1 ? sortedByAvg[sortedByAvg.length - 1] : null;
 
-  const altText = buildAltText({ panels, dates });
+  const altText = buildAltText({ panels, dates, includeBest: includePaid });
 
   return {
     panels,
@@ -189,16 +189,18 @@ export function computeTripView({ rows, cutoffsByPark, parkOrder, dates }) {
   };
 }
 
-export function buildAltText({ panels, dates }) {
+export function buildAltText({ panels, dates, includeBest = true }) {
   if (!panels.length || !dates.length) return '';
   const names = panels.map((p) => p.park_name);
   const parksList = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names[0];
   const startStr = formatDateLong(dates[0]);
   const endStr = formatDateLong(dates[dates.length - 1]);
+  const intro = 'Forecast average actual wait in minutes (Wait Time Index) for ' + parksList + ', ' + startStr + ' to ' + endStr + '. One panel per park, one row per day.';
+  if (!includeBest) return intro + ' Forecasts can miss.';
   const bestParts = panels.map((p) => {
     if (!p.bestDays.length) return `${p.park_name}: no best day`;
     const daysStr = p.bestDays.map((d) => `${d.dayLabel}, ${d.rounded.toFixed(1)} min`).join(' / ');
     return `${p.park_name}: ${daysStr}`;
   });
-  return `Forecast average actual wait in minutes (Wait Time Index) for ${parksList}, ${startStr} to ${endStr}. One panel per park, one row per day. Best day for each park, its lowest forecast in the trip: ${bestParts.join('; ')}. Forecasts can miss.`;
+  return intro + ' Best day for each park, its lowest forecast in the trip: ' + bestParts.join('; ') + '. Forecasts can miss.';
 }

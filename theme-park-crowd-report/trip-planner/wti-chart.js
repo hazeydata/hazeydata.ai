@@ -3,6 +3,8 @@
 // Responsive: stacked panels at 390px (>=12px text, no horizontal scroll); side-by-side at 1280px
 // with shared left day-label column and aligned rows across panels.
 
+import { buildAltText } from './wti-model.js';
+
 export const CHART_COLORS = {
   text: '#333333',
   secondary: '#666666',
@@ -21,7 +23,7 @@ function esc(s) {
  * @param {HTMLElement} container
  * @param {object} view - output of computeTripView()
  * @param {object} opts
- *   - showBest: boolean (false in Free view so best days stay in Paid preview; true in Paid preview & mock QA states)
+ *   - showBest: boolean (false in Free view; true only in a paid view or explicit mock QA states)
  *   - title: string
  *   - subtitle: string
  *   - confidenceLine: string
@@ -38,7 +40,8 @@ export function renderWtiChart(container, view, opts = {}) {
     mockNotice = null,
   } = opts;
 
-  const { panels, dates, scaleMin, scaleMax, ticks, altText } = view;
+  const { panels, dates, scaleMin, scaleMax, ticks } = view;
+  const altText = showBest ? view.altText : buildAltText({ panels, dates, includeBest: false });
   const span = Math.max(1, scaleMax - scaleMin);
   const pct = (val) => Math.max(0, Math.min(100, ((val - scaleMin) / span) * 100));
 
