@@ -11,8 +11,9 @@ export const TRIP_PLANNER_CONFIG = {
   waitlistSource: 'tpcr-trip-planner',
   testCheckoutEndpoint: '/api/trip-planner-checkout',
   liveCheckoutEndpoint: '/api/create-checkout-session',
-  defaultStartDate: '2027-01-12',
-  defaultEndDate: '2027-01-16',
+  defaultStartDate: '2026-12-08',
+  defaultEndDate: '2026-12-12',
+  defaultExampleData: './example-trip-forecast.json',
   defaultParks: ['MK', 'EP', 'HS', 'AK'],
   yearViewDataBase: '../year-view-data',
 };

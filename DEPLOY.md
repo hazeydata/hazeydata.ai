@@ -63,7 +63,8 @@ School Schedules Database sells at **https://schoolschedulesdatabase.com**. Path
 ## TPCR Trip Planner preview (TPCR-JAN-01)
 
 - Page: `theme-park-crowd-report/trip-planner/` (served at `/theme-park-crowd-report/trip-planner`).
-- Old pricing page (`theme-park-crowd-report/pricing.html`) is retired and 301-redirects to `/theme-park-crowd-report/trip-planner` via `_redirects` and a fallback HTML redirect stub.
+- Old pricing pages (`pricing.html` and `theme-park-crowd-report/pricing.html`) are retired. `/pricing`, `/pricing/`, `/pricing.html`, `/theme-park-crowd-report/pricing` and `/theme-park-crowd-report/pricing.html` 301-redirect to the Trip Planner via `_redirects`; both files are fallback HTML redirect stubs.
+- The initial Trip Planner view shows the Walt Disney World example for Dec 8–12, 2026 from the Dec 6, 2026, 6:13 AM ET forecast snapshot (`theme-park-crowd-report/trip-planner/example-trip-forecast.json`). Changing dates or parks loads the published `theme-park-crowd-report/year-view-data/*.json` forecasts.
 - Production builds (`bash scripts/build-public-site.sh`) keep `previewCheckout: false` so the internal "Try test checkout" button never renders in production.
 - Internal preview builds run `TPCR_PREVIEW=1 bash scripts/build-public-site.sh <out_dir>` and deploy to a non-master Cloudflare Pages preview branch (`--branch=<preview-branch>`).
 - Test checkout endpoint `POST /api/trip-planner-checkout` reads only `STRIPE_TEST_SECRET_KEY` (`sk_test_...`) and `STRIPE_TEST_PRICE_ID` and refuses any non-test key.

@@ -184,3 +184,19 @@ test('Trip Planner HTML has no price other than $29.99/yr, no {{...}} placeholde
   assert.equal(pricingHtml.includes('$9.99'), false);
   assert.equal(pricingHtml.includes('/theme-park-crowd-report/trip-planner'), true);
 });
+
+test('both pricing pages and every pricing alias retire the old plans', () => {
+  const redirects = new Map(fs.readFileSync(path.join(ROOT, '_redirects'), 'utf8').split('\n')
+    .map((l) => l.trim().split(/\s+/)).filter((a) => a.length === 3).map(([from, to, code]) => [from, { to, code }]));
+  for (const alias of ['/pricing', '/pricing/', '/pricing.html', '/theme-park-crowd-report/pricing', '/theme-park-crowd-report/pricing.html']) {
+    const r = redirects.get(alias);
+    assert.ok(r, alias);
+    assert.equal(r.code, '301', alias);
+    assert.match(r.to, /^\/theme-park-crowd-report\/trip-planner\/?$/);
+  }
+  for (const file of ['pricing.html', 'theme-park-crowd-report/pricing.html']) {
+    const html = fs.readFileSync(path.join(ROOT, file), 'utf8');
+    assert.doesNotMatch(html, /\$\d|Explorer|Pro Planner/);
+    assert.match(html, /\/theme-park-crowd-report\/trip-planner/);
+  }
+});

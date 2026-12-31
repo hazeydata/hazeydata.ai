@@ -33,7 +33,7 @@ the response never reveals the forwarding outcome. A row Beehiiv did not accept 
 after a Beehiiv HTTP/network/timeout failure) for CSV import.
 
 ## Tagged sources (BEEHIIV-104)
-`k12comp`, `agentwebindex` and `openmillage` (`SOURCE_TAGS` in `assets/signup/signup-config.js`) do not follow the AC31 rule above; they report the real outcome.
+`k12comp`, `agentwebindex`, `openmillage` and `tpcr-trip-planner` (`SOURCE_TAGS` in `assets/signup/signup-config.js`) do not follow the AC31 rule above; they report the real outcome.
 - CORS: `k12comp.com`, `openmillage.com` and their `www.` hosts are in `ALLOWED_ORIGINS`. Responses echo the exact origin (no credentials, `Vary: Origin`); `OPTIONS` preflight answers 204 only for an allowed origin asking for `POST` (403 otherwise). A sister-site origin can only submit its own source; the posted `source` is ignored.
 - Flow: Beehiiv create, then a tag call with the fixed tag name on the returned subscription. The id must match `sub_<uuid>` or it is never put in a URL (`bad_response`). Both calls share one timeout (`BEEHIIV_TIMEOUT_MS`), with no retry.
 - Success is reported only when both calls succeeded: `subscribed`, or `pending_confirmation` when Beehiiv returns status `pending` or `validating`. Anything else (including missing Beehiiv secrets) is `error` (502) and the row stays `pending` with `last_error_code` set. Log reasons add `bad_response` and `tag_http_<code>`.

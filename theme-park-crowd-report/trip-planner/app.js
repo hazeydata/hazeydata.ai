@@ -137,7 +137,18 @@ function renderPaidPreview(container, view) {
   blurTarget.innerHTML = lines.join('');
 }
 
+let showingDefaultExample = true;
+
+async function loadDefaultExample() {
+  const res = await fetch(TRIP_PLANNER_CONFIG.defaultExampleData);
+  if (!res.ok) throw new Error('Could not load the example forecast.');
+  return res.json();
+}
+
+let plannerRequest = 0;
+
 async function updatePlanner() {
+  const requestId = ++plannerRequest;
   const chartSlot = document.querySelector('[data-visual-slot="wti-chart"]');
   const paidSlot = document.querySelector('[data-visual-slot="paid-preview"]');
   const msgSlot = document.getElementById('planner-message');
@@ -213,7 +224,26 @@ async function updatePlanner() {
   chartSlot.innerHTML = '<div class="tp-skeleton" aria-busy="true"><div class="tp-skeleton-bar" style="width:45%"></div><div class="tp-skeleton-bar" style="width:90%"></div><div class="tp-skeleton-bar" style="width:75%"></div></div>';
 
   try {
-    const datasets = await Promise.all(parks.map((code) => loadParkForecast(code)));
+    // The opening example uses the saved Dec 6, 2026 snapshot.
+    // Any change by the visitor reads the published forecast JSON.
+    const useExample = showingDefaultExample;
+    let datasets;
+    let viewCutoffs = cutoffsByPark;
+    if (useExample) {
+      const example = await loadDefaultExample();
+      datasets = parks.map((code) => {
+        const parkRows = example.rows.filter((r) => r.park === code);
+        return {
+          park_name: parkRows[0]?.park_name,
+          generated: example.snapshot_time,
+          days: parkRows.map((r) => ({ date: r.date, wti: r.forecast_value })),
+        };
+      });
+      viewCutoffs = { ...cutoffsByPark, ...example.cutoffs };
+    } else {
+      datasets = await Promise.all(parks.map((code) => loadParkForecast(code)));
+    }
+    if (requestId !== plannerRequest) return;
     const rows = [];
     let generated = '';
     let anyData = false;
@@ -244,14 +274,18 @@ async function updatePlanner() {
       return;
     }
 
-    const view = computeTripView({ rows, cutoffsByPark, parkOrder: parks, dates });
-    const confidenceLine = selectConfidenceLine(end, todayIsoUtc(), TRIP_PLANNER_COPY.freeVsPaid);
+    const view = computeTripView({ rows, cutoffsByPark: viewCutoffs, parkOrder: parks, dates });
+    const confidenceLine = selectConfidenceLine(end, useExample ? generated.slice(0, 10) : todayIsoUtc(), TRIP_PLANNER_COPY.freeVsPaid);
 
     // Free view: show WTI dots + values + quiet/typical/busy; best days stay in Paid preview.
     renderWtiChart(chartSlot, view, {
       showBest: false,
       confidenceLine,
-      sourceDate: generated,
+      sourceDate: useExample ? 'Dec 6, 2026, 6:13 AM ET' : generated,
+      ...(useExample ? {
+        title: 'Example trip: Walt Disney World, December 8 to 12, 2026',
+        subtitle: 'Forecast average actual wait in minutes (Wait Time Index) for each park and day. Forecast values, not observed waits.',
+      } : {}),
     });
 
     if (paidSlot) {
@@ -259,6 +293,7 @@ async function updatePlanner() {
       renderPaidPreview(paidSlot, view);
     }
   } catch (err) {
+    if (requestId !== plannerRequest) return;
     chartSlot.innerHTML = '';
     if (paidSlot) paidSlot.hidden = true;
     msgSlot.className = 'tp-inline-msg tp-inline-error';
@@ -393,9 +428,13 @@ async function init() {
     startInput.value = TRIP_PLANNER_CONFIG.defaultStartDate;
     endInput.value = TRIP_PLANNER_CONFIG.defaultEndDate;
 
-    startInput.addEventListener('change', updatePlanner);
-    endInput.addEventListener('change', updatePlanner);
-    parkContainer.addEventListener('change', updatePlanner);
+    const onSelectionChange = () => {
+      showingDefaultExample = false;
+      updatePlanner();
+    };
+    startInput.addEventListener('change', onSelectionChange);
+    endInput.addEventListener('change', onSelectionChange);
+    parkContainer.addEventListener('change', onSelectionChange);
 
     await updatePlanner();
   } catch {
