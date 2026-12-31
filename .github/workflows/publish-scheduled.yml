@@ -1,16 +1,29 @@
 name: Publish Scheduled Blog Posts
 
+# Moves due posts from scheduled/ into their target directories on the
+# scheduled-publish branch and opens a pull request into master. A person
+# merges the pull request to publish. This workflow never writes to master,
+# never force-pushes and never deletes branches.
+# Opening the pull request needs the repository setting "Allow GitHub Actions
+# to create and approve pull requests".
+
 on:
   schedule:
     # Run daily at 10:00 UTC (6:00 AM ET)
     - cron: '0 10 * * *'
   workflow_dispatch: # Allow manual trigger
 
+concurrency:
+  group: scheduled-publish
+  cancel-in-progress: false
+
 jobs:
   publish:
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      pull-requests: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -19,14 +32,49 @@ jobs:
       - name: Publish scheduled posts
         run: python3 .github/scripts/publish_scheduled.py
 
-      - name: Commit and push
+      - name: Commit to scheduled-publish and open or update a pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
           git config user.name "HazeyData Bot"
           git config user.email "bot@hazeydata.ai"
           git add -A
           if git diff --cached --quiet; then
             echo "Nothing to publish today."
+            exit 0
+          fi
+
+          message="blog: publish scheduled posts for $(date -u +%Y-%m-%d)"
+          base=$(git rev-parse HEAD)
+          tree=$(git write-tree)
+          remote=$(git ls-remote --heads origin refs/heads/scheduled-publish)
+          commit=""
+          if [ -z "$remote" ]; then
+            commit=$(git commit-tree "$tree" -p "$base" -m "$message")
           else
-            git commit -m "blog: publish scheduled posts for $(date -u +%Y-%m-%d)"
-            git push
+            git fetch --no-tags origin +refs/heads/scheduled-publish:refs/remotes/origin/scheduled-publish
+            previous=$(git rev-parse refs/remotes/origin/scheduled-publish)
+            # Keep both histories so the update is a plain fast-forward, including
+            # after the previous pull request was squash-merged.
+            parents=(-p "$previous")
+            if ! git merge-base --is-ancestor "$base" "$previous"; then
+              parents+=(-p "$base")
+            fi
+            if [ "$(git rev-parse "$previous^{tree}")" = "$tree" ] && [ "${#parents[@]}" -eq 2 ]; then
+              echo "scheduled-publish is already up to date."
+            else
+              commit=$(git commit-tree "$tree" "${parents[@]}" -m "$message")
+            fi
+          fi
+          if [ -n "$commit" ]; then
+            git push origin "$commit:refs/heads/scheduled-publish"
+          fi
+
+          if [ -z "$(gh pr list --repo "$GITHUB_REPOSITORY" --head scheduled-publish --base master --state open --json number --jq '.[].number')" ]; then
+            gh pr create --repo "$GITHUB_REPOSITORY" --base master --head scheduled-publish \
+              --title "blog: publish scheduled posts" \
+              --body "Scheduled blog posts that are due. Review, then merge to publish."
+          else
+            echo "Pull request already open; scheduled-publish contains the current changes."
           fi
