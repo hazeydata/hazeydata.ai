@@ -274,7 +274,7 @@ async function updatePlanner() {
       sourceDate: useExample ? 'Dec 6, 2026, 6:13 AM ET' : generated,
       ...(useExample ? {
         title: 'Example trip: Walt Disney World, December 8 to 12, 2026',
-        subtitle: 'Forecast average actual wait in minutes (Wait Time Index) for each park and day. Forecast values, not observed waits.',
+        subtitle: 'Forecast WTI for each park and day, in minutes.',
       } : {}),
     });
 

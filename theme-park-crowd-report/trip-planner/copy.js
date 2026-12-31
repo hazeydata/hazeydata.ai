@@ -8,7 +8,7 @@ export const TRIP_PLANNER_COPY = {
     ctaCheckout: 'Start annual plan — $29.99/yr',
   },
   howItWorks: {
-    heading: 'How the preview will work',
+    heading: 'How the preview works',
     steps: [
       'Pick your trip dates and parks.',
       'See the forecast WTI for each park each day, with a label from Shortest waits to Very long waits.',
@@ -17,7 +17,7 @@ export const TRIP_PLANNER_COPY = {
   },
   freeVsPaid: {
     heading: 'Free and paid',
-    intro: "We're still building the Trip Planner. Here's what we plan to offer.",
+    intro: "We're still building the Trip Planner.",
     freeHeading: 'Free',
     freeItems: [
       'Forecast WTI for each park on each day of your trip',
