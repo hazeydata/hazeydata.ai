@@ -1,0 +1,138 @@
+{
+  "source": "cutoffs-365d.csv (equal-count thirds of 365 days of actual daily WTI per park)",
+  "source_sha256": "dc7d80c89b512cc97cbc07833fbc9a86c0cbb35934bed5a4317a98374b3a126c",
+  "parks": [
+    {
+      "code": "MK",
+      "name": "Magic Kingdom",
+      "resort": "Walt Disney World",
+      "q33_3": 14.7,
+      "q66_7": 16.7,
+      "n_days": 365,
+      "date_from": "2025-11-21",
+      "date_to": "2026-11-20",
+      "defaultSelected": true
+    },
+    {
+      "code": "EP",
+      "name": "EPCOT",
+      "resort": "Walt Disney World",
+      "q33_3": 19.8,
+      "q66_7": 22.5,
+      "n_days": 365,
+      "date_from": "2025-11-21",
+      "date_to": "2026-11-20",
+      "defaultSelected": true
+    },
+    {
+      "code": "HS",
+      "name": "Hollywood Studios",
+      "resort": "Walt Disney World",
+      "q33_3": 22.233333333333334,
+      "q66_7": 25.7,
+      "n_days": 365,
+      "date_from": "2025-11-21",
+      "date_to": "2026-11-20",
+      "defaultSelected": true
+    },
+    {
+      "code": "AK",
+      "name": "Animal Kingdom",
+      "resort": "Walt Disney World",
+      "q33_3": 22.9,
+      "q66_7": 27.9,
+      "n_days": 365,
+      "date_from": "2025-11-21",
+      "date_to": "2026-11-20",
+      "defaultSelected": true
+    },
+    {
+      "code": "UF",
+      "name": "Universal Studios Florida",
+      "resort": "Universal Orlando",
+      "q33_3": 15.4,
+      "q66_7": 19.9,
+      "n_days": 365,
+      "date_from": "2025-11-21",
+      "date_to": "2026-11-20",
+      "defaultSelected": false
+    },
+    {
+      "code": "IA",
+      "name": "Islands of Adventure",
+      "resort": "Universal Orlando",
+      "q33_3": 15.8,
+      "q66_7": 20.3,
+      "n_days": 365,
+      "date_from": "2025-11-21",
+      "date_to": "2026-11-20",
+      "defaultSelected": false
+    },
+    {
+      "code": "EU",
+      "name": "Epic Universe",
+      "resort": "Universal Orlando",
+      "q33_3": 31.5,
+      "q66_7": 36.766666666666666,
+      "n_days": 365,
+      "date_from": "2025-11-21",
+      "date_to": "2026-11-20",
+      "defaultSelected": false
+    },
+    {
+      "code": "DL",
+      "name": "Disneyland",
+      "resort": "Disneyland Resort",
+      "q33_3": 14.1,
+      "q66_7": 16.7,
+      "n_days": 365,
+      "date_from": "2025-11-21",
+      "date_to": "2026-11-20",
+      "defaultSelected": false
+    },
+    {
+      "code": "CA",
+      "name": "Disney California Adventure",
+      "resort": "Disneyland Resort",
+      "q33_3": 17.333333333333332,
+      "q66_7": 21.966666666666665,
+      "n_days": 365,
+      "date_from": "2025-11-21",
+      "date_to": "2026-11-20",
+      "defaultSelected": false
+    },
+    {
+      "code": "UH",
+      "name": "Universal Studios Hollywood",
+      "resort": "Universal Hollywood",
+      "q33_3": 12.6,
+      "q66_7": 18.9,
+      "n_days": 365,
+      "date_from": "2025-10-15",
+      "date_to": "2026-10-14",
+      "defaultSelected": false
+    },
+    {
+      "code": "TDL",
+      "name": "Tokyo Disneyland",
+      "resort": "Tokyo Disney Resort",
+      "q33_3": 14.3,
+      "q66_7": 18.366666666666664,
+      "n_days": 365,
+      "date_from": "2025-11-21",
+      "date_to": "2026-11-20",
+      "defaultSelected": false
+    },
+    {
+      "code": "TDS",
+      "name": "Tokyo DisneySea",
+      "resort": "Tokyo Disney Resort",
+      "q33_3": 20.4,
+      "q66_7": 23.866666666666664,
+      "n_days": 365,
+      "date_from": "2025-11-21",
+      "date_to": "2026-11-20",
+      "defaultSelected": false
+    }
+  ]
+}

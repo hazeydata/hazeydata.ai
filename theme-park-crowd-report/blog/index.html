@@ -5,9 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Blog | Theme Park Crowd Report</title>
     <meta name="description" content="Data-driven insights on theme park crowds, wait times, and trip planning from an independent data scientist.">
-    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icon-32.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="../../assets/icon-180.png">
-    <meta name="theme-color" content="#0a1628">
     <link rel="canonical" href="https://hazeydata.ai/theme-park-crowd-report/blog/">
 
     <!-- Open Graph -->
@@ -24,220 +21,12 @@
     <meta name="twitter:description" content="Data-driven insights on theme park crowds, wait times, and trip planning.">
     <meta name="twitter:image" content="https://hazeydata.ai/assets/banner.jpg">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../../styles.css?v=20260315b">
-    <link rel="stylesheet" href="blog.css?v=20260315b">
-    <style>
-        /* Blog index ambient + sticky nav overrides */
-        .blog-ambient {
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-            pointer-events: none;
-            overflow: hidden;
-        }
-        .blog-ambient .orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(120px);
-            opacity: 0.08;
-            animation: orb-drift 20s ease-in-out infinite alternate;
-        }
-        .blog-ambient .orb-1 {
-            width: 500px; height: 500px;
-            background: radial-gradient(circle, #EB427B 0%, transparent 70%);
-            top: -10%; left: -10%;
-        }
-        .blog-ambient .orb-2 {
-            width: 400px; height: 400px;
-            background: radial-gradient(circle, #ff6b9d 0%, transparent 70%);
-            bottom: 10%; right: -10%;
-            animation-delay: -10s;
-            animation-duration: 28s;
-        }
-        @keyframes orb-drift {
-            0% { transform: translate(0, 0) scale(1); }
-            33% { transform: translate(30px, -20px) scale(1.05); }
-            66% { transform: translate(-20px, 15px) scale(0.95); }
-            100% { transform: translate(10px, -10px) scale(1.02); }
-        }
-
-        .blog-sticky-nav {
-            position: fixed;
-            top: 0; left: 0; right: 0;
-            z-index: 100;
-            padding: 1rem 2rem;
-            transition: all 0.3s ease;
-        }
-        .blog-sticky-nav.scrolled {
-            background: rgba(10, 22, 40, 0.85);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(255,255,255,0.06);
-            box-shadow: 0 4px 30px rgba(0,0,0,0.3);
-        }
-        .blog-sticky-nav .nav-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .blog-sticky-nav .nav-brand {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-        .blog-sticky-nav .nav-back {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 0.8rem;
-            font-family: var(--font-mono);
-            transition: color 0.2s;
-            margin-right: 0.5rem;
-        }
-        .blog-sticky-nav .nav-back:hover { color: var(--text-secondary); }
-        .blog-sticky-nav .nav-logo-link {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            text-decoration: none;
-        }
-        .blog-sticky-nav .nav-logo-link img {
-            width: 32px;
-            height: 32px;
-            border-radius: 8px;
-        }
-        .blog-sticky-nav .nav-logo-link span {
-            font-family: var(--font-mono);
-            font-weight: 700;
-            font-size: 1rem;
-            letter-spacing: 0.04em;
-            color: var(--text-primary);
-        }
-        .blog-sticky-nav .blog-nav-links {
-            display: flex;
-            align-items: center;
-            gap: 2rem;
-        }
-        .blog-sticky-nav .blog-nav-links a {
-            font-family: var(--font-mono);
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 0.8rem;
-            font-weight: 500;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            transition: color 0.2s;
-        }
-        .blog-sticky-nav .blog-nav-links a:hover { color: #FFB1C9; }
-        .blog-sticky-nav .blog-nav-links .btn {
-            font-size: 0.8rem;
-            padding: 0.5rem 1rem;
-            background: linear-gradient(135deg, #EB427B 0%, #c93566 100%);
-        }
-        .blog-sticky-nav .blog-nav-links .btn:hover {
-            background: linear-gradient(135deg, #ff6b9d 0%, #EB427B 100%);
-            box-shadow: 0 8px 30px rgba(235, 66, 123, 0.3);
-        }
-        .blog-hamburger {
-            display: none;
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 0.5rem;
-            z-index: 20;
-        }
-        .blog-hamburger span {
-            display: block; width: 22px; height: 2px;
-            background: var(--text-secondary); margin: 5px 0;
-            transition: all 0.3s; border-radius: 2px;
-        }
-        .blog-hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
-        .blog-hamburger.open span:nth-child(2) { opacity: 0; }
-        .blog-hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
-
-        /* Blog hero — adjusted for sticky nav */
-        .blog-index-hero {
-            position: relative;
-            z-index: 1;
-            padding: 8rem 2rem 3rem;
-            text-align: center;
-        }
-        .blog-index-hero h1 {
-            font-size: clamp(2rem, 5vw, 2.8rem);
-            font-weight: 800;
-            margin-bottom: 0.75rem;
-            background: linear-gradient(135deg, #fff 0%, rgba(255,255,255,0.85) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .blog-index-hero p {
-            color: var(--text-secondary);
-            max-width: 560px;
-            margin: 0 auto;
-            font-size: 1.05rem;
-            line-height: 1.7;
-        }
-
-        /* Upgrade blog cards with pink accent hover */
-        .blog-card:hover {
-            border-color: rgba(235, 66, 123, 0.3);
-            box-shadow: 0 12px 40px rgba(0,0,0,0.2), 0 0 20px rgba(235, 66, 123, 0.04);
-        }
-        .blog-card .read-more {
-            color: #EB427B;
-        }
-        .blog-card-meta .tag {
-            background: rgba(235, 66, 123, 0.1);
-            color: #FFB1C9;
-        }
-
-        /* Blog container with z-index */
-        .blog-container {
-            position: relative;
-            z-index: 1;
-        }
-
-        /* Footer z-index */
-        .blog-footer {
-            position: relative;
-            z-index: 1;
-        }
-
-        @media (max-width: 768px) {
-            .blog-sticky-nav { padding: 0.75rem 1.25rem; }
-            .blog-hamburger { display: block; }
-            .blog-sticky-nav .nav-logo-link span { display: none; }
-            .blog-sticky-nav .blog-nav-links {
-                display: none;
-                position: absolute;
-                top: 100%;
-                right: 1rem;
-                background: rgba(10, 22, 40, 0.95);
-                border: 1px solid var(--border);
-                border-radius: 12px;
-                padding: 0.75rem 1rem;
-                min-width: 180px;
-                flex-direction: column;
-                gap: 0.25rem;
-                box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
-                backdrop-filter: blur(16px);
-            }
-            .blog-sticky-nav .blog-nav-links.open { display: flex; }
-            .blog-sticky-nav .blog-nav-links a {
-                display: block;
-                padding: 0.5rem 0.25rem;
-                font-size: 0.9rem;
-            }
-            .blog-index-hero {
-                padding: 7rem 1.5rem 2rem;
-            }
-        }
-    </style>
+      <meta name="theme-color" content="#FBF8F2">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/tpcr-icon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/tpcr-icon-180.png">
+  <link rel="stylesheet" href="/assets/fonts/fonts.css">
+  <link rel="stylesheet" href="/theme-park-crowd-report/tpcr-daylight.css">
+  <link rel="stylesheet" href="/theme-park-crowd-report/blog/blog.css">
 </head>
 <body>
     <!-- Ambient orbs -->
@@ -247,30 +36,28 @@
     </div>
 
     <!-- Sticky Navigation -->
-    <nav class="blog-sticky-nav" id="blogNav">
-        <div class="nav-inner">
-            <div class="nav-brand">
-                <a href="/theme-park-crowd-report/" class="nav-logo-link">
-                    <img src="../../assets/icon.jpg" alt="Theme Park Crowd Report">
-                </a>
-            </div>
-            <button class="blog-hamburger" id="blogHamburger" aria-label="Menu">
-                <span></span><span></span><span></span>
-            </button>
-            <div class="blog-nav-links" id="blogNavLinks">
-                <a href="/theme-park-crowd-report/">Home</a>
-                <a href="/theme-park-crowd-report/blog/">Blog</a>
-                <a href="/theme-park-crowd-report/year-view.html">Crowd Calendar</a>
-                <a href="/theme-park-crowd-report/pricing.html">Pricing</a>
-                <a href="https://discord.gg/2Estr7sbP7" class="btn btn-sm" target="_blank">Join Discord</a>
-            </div>
-        </div>
+    <a class="skip" href="#main">Skip to content</a>
+<header class="tp-header">
+  <div class="wrap tp-header-in">
+    <a class="tp-brand" href="/theme-park-crowd-report/">
+      <img src="/assets/tpcr-icon-32.png" alt="" width="32" height="32">
+      <span>Theme Park Crowd Report</span>
+    </a>
+    <nav class="tp-nav" aria-label="Theme Park Crowd Report">
+      <a href="/theme-park-crowd-report/">Overview</a><a href="/theme-park-crowd-report/year-view">Year view</a><a href="/theme-park-crowd-report/trip-planner">Trip Planner</a><a href="/theme-park-crowd-report/pricing">Pricing</a><a href="/theme-park-crowd-report/blog/" aria-current="page">Blog</a><a href="https://discord.gg/2Estr7sbP7" target="_blank" rel="noopener">Discord</a>
     </nav>
+  </div>
+</header>
+<main id="main">
 
     <!-- Hero -->
     <section class="blog-index-hero">
-        <h1>Blog ✍️</h1>
-        <p>Data-driven insights on theme park crowds, wait times, and trip planning.</p>
+        <h1>Blog</h1>
+        <p>Forecasts, results and notes on theme park crowds.</p>
+        <div class="cta-row" style="margin:20px 0 12px">
+            <a class="btn btn-primary" href="/theme-park-crowd-report/#waitlist">Join the waitlist</a>
+        </div>
+        <p class="fine">Trip Planner coming January 2027. We'll email you when it opens.</p>
     </section>
 
     <div class="blog-container">
@@ -284,7 +71,7 @@
                     <span class="tag">Walt Disney World</span>
                 </div>
                 <h3>WDW Daily Recap: Wednesday, June 17</h3>
-                <p>How accurate were our WTI predictions for June 17? Overall MAE: 10.5. Animal Kingdom missed by -20.2 WTI points.</p>
+                <p>Our forecast WTI compared with the actual WTI at Walt Disney World on June 17.</p>
                 <span class="read-more">Read article &rarr;</span>
             </a>
             <!-- Article — WDW Daily Recap: Tuesday, June 16 -->
@@ -296,7 +83,7 @@
                     <span class="tag">Walt Disney World</span>
                 </div>
                 <h3>WDW Daily Recap: Tuesday, June 16</h3>
-                <p>How accurate were our WTI predictions for June 16? Overall MAE: 11.3. Animal Kingdom missed by -20.3 WTI points.</p>
+                <p>Our forecast WTI compared with the actual WTI at Walt Disney World on June 16.</p>
                 <span class="read-more">Read article &rarr;</span>
             </a>
             <!-- Article — WDW Daily Recap: Monday, June 15 -->
@@ -308,7 +95,7 @@
                     <span class="tag">Walt Disney World</span>
                 </div>
                 <h3>WDW Daily Recap: Monday, June 15</h3>
-                <p>How accurate were our WTI predictions for June 15? Overall MAE: 8.9. Animal Kingdom missed by -13.4 WTI points.</p>
+                <p>Our forecast WTI compared with the actual WTI at Walt Disney World on June 15.</p>
                 <span class="read-more">Read article &rarr;</span>
             </a>
             <!-- Article — WDW Daily Recap: Sunday, June 14 -->
@@ -320,7 +107,7 @@
                     <span class="tag">Walt Disney World</span>
                 </div>
                 <h3>WDW Daily Recap: Sunday, June 14</h3>
-                <p>How accurate were our WTI predictions for June 14? Overall MAE: 9.6. Animal Kingdom missed by -17.3 WTI points.</p>
+                <p>Our forecast WTI compared with the actual WTI at Walt Disney World on June 14.</p>
                 <span class="read-more">Read article &rarr;</span>
             </a>
             <!-- Article — WDW Daily Recap: Saturday, June 13 -->
@@ -332,7 +119,7 @@
                     <span class="tag">Walt Disney World</span>
                 </div>
                 <h3>WDW Daily Recap: Saturday, June 13</h3>
-                <p>How accurate were our WTI predictions for June 13? Overall MAE: 8.9. Animal Kingdom missed by -14.4 WTI points.</p>
+                <p>Our forecast WTI compared with the actual WTI at Walt Disney World on June 13.</p>
                 <span class="read-more">Read article &rarr;</span>
             </a>
             <!-- Article — WDW Daily Recap: Sunday, May 24 -->
@@ -344,7 +131,7 @@
                     <span class="tag">Walt Disney World</span>
                 </div>
                 <h3>WDW Daily Recap: Sunday, May 24</h3>
-                <p>How accurate were our WTI predictions for May 24? Overall MAE: 8.3. Animal Kingdom missed by -12.5 WTI points.</p>
+                <p>Our forecast WTI compared with the actual WTI at Walt Disney World on May 24.</p>
                 <span class="read-more">Read article &rarr;</span>
             </a>
             <!-- Article — WDW Daily Recap: Saturday, May 23 -->
@@ -356,7 +143,7 @@
                     <span class="tag">Walt Disney World</span>
                 </div>
                 <h3>WDW Daily Recap: Saturday, May 23</h3>
-                <p>How accurate were our WTI predictions for May 23? Overall MAE: 9.7. Animal Kingdom missed by -16.5 WTI points.</p>
+                <p>Our forecast WTI compared with the actual WTI at Walt Disney World on May 23.</p>
                 <span class="read-more">Read article &rarr;</span>
             </a>
             <!-- Article — WDW Daily Recap: Friday, May 22 -->
@@ -368,7 +155,7 @@
                     <span class="tag">Walt Disney World</span>
                 </div>
                 <h3>WDW Daily Recap: Friday, May 22</h3>
-                <p>How accurate were our WTI predictions for May 22? Overall MAE: 8.3. Animal Kingdom missed by -12.6 WTI points.</p>
+                <p>Our forecast WTI compared with the actual WTI at Walt Disney World on May 22.</p>
                 <span class="read-more">Read article &rarr;</span>
             </a>
             <!-- Article — WDW Daily Recap: Thursday, May 21 -->
@@ -380,7 +167,7 @@
                     <span class="tag">Walt Disney World</span>
                 </div>
                 <h3>WDW Daily Recap: Thursday, May 21</h3>
-                <p>How accurate were our WTI predictions for May 21? Overall MAE: 8.6. Animal Kingdom missed by -17.5 WTI points.</p>
+                <p>Our forecast WTI compared with the actual WTI at Walt Disney World on May 21.</p>
                 <span class="read-more">Read article &rarr;</span>
             </a>
             <!-- Article — WDW Daily Recap: Wednesday, May 20 -->
@@ -392,7 +179,7 @@
                     <span class="tag">Walt Disney World</span>
                 </div>
                 <h3>WDW Daily Recap: Wednesday, May 20</h3>
-                <p>How accurate were our WTI predictions for May 20? Overall MAE: 8.9. Animal Kingdom missed by -15.2 WTI points.</p>
+                <p>Our forecast WTI compared with the actual WTI at Walt Disney World on May 20.</p>
                 <span class="read-more">Read article &rarr;</span>
             </a>
             <!-- Article — WDW Daily Recap: Tuesday, May 19 -->
@@ -404,7 +191,7 @@
                     <span class="tag">Walt Disney World</span>
                 </div>
                 <h3>WDW Daily Recap: Tuesday, May 19</h3>
-                <p>How accurate were our WTI predictions for May 19? Overall MAE: 10.2. Animal Kingdom missed by -17.8 WTI points.</p>
+                <p>Our forecast WTI compared with the actual WTI at Walt Disney World on May 19.</p>
                 <span class="read-more">Read article &rarr;</span>
             </a>
             <!-- Article — WDW Daily Recap: Monday, May 18 -->
@@ -416,7 +203,7 @@
                     <span class="tag">Walt Disney World</span>
                 </div>
                 <h3>WDW Daily Recap: Monday, May 18</h3>
-                <p>How accurate were our WTI predictions for May 18? Overall MAE: 7.6. Animal Kingdom missed by -14.3 WTI points.</p>
+                <p>Our forecast WTI compared with the actual WTI at Walt Disney World on May 18.</p>
                 <span class="read-more">Read article &rarr;</span>
             </a>
             <!-- Article — WDW Daily Recap: Sunday, May 17 -->
@@ -428,7 +215,7 @@
                     <span class="tag">Walt Disney World</span>
                 </div>
                 <h3>WDW Daily Recap: Sunday, May 17</h3>
-                <p>How accurate were our WTI predictions for May 17? Overall MAE: 8.1. Animal Kingdom missed by -11.9 WTI points.</p>
+                <p>Our forecast WTI compared with the actual WTI at Walt Disney World on May 17.</p>
                 <span class="read-more">Read article &rarr;</span>
             </a>
             <!-- Article — WDW Daily Recap: Saturday, May 16 -->
@@ -440,7 +227,7 @@
                     <span class="tag">Walt Disney World</span>
                 </div>
                 <h3>WDW Daily Recap: Saturday, May 16</h3>
-                <p>How accurate were our WTI predictions for May 16? Overall MAE: 5.3. Hollywood Studios missed by -8.1 WTI points.</p>
+                <p>Our forecast WTI compared with the actual WTI at Walt Disney World on May 16.</p>
                 <span class="read-more">Read article &rarr;</span>
             </a>
             <!-- Article — WDW Daily Recap: Friday, May 15 -->
@@ -452,7 +239,7 @@
                     <span class="tag">Walt Disney World</span>
                 </div>
                 <h3>WDW Daily Recap: Friday, May 15</h3>
-                <p>How accurate were our WTI predictions for May 15? Overall MAE: 9.4. Animal Kingdom missed by -16.0 WTI points.</p>
+                <p>Our forecast WTI compared with the actual WTI at Walt Disney World on May 15.</p>
                 <span class="read-more">Read article &rarr;</span>
             </a>
             <!-- Article — WDW Daily Recap: Thursday, May 14 -->
@@ -464,7 +251,7 @@
                     <span class="tag">Walt Disney World</span>
                 </div>
                 <h3>WDW Daily Recap: Thursday, May 14</h3>
-                <p>How accurate were our WTI predictions for May 14? Overall MAE: 5.6. Animal Kingdom missed by -11.2 WTI points.</p>
+                <p>Our forecast WTI compared with the actual WTI at Walt Disney World on May 14.</p>
                 <span class="read-more">Read article &rarr;</span>
             </a>
             <!-- Article — WDW Daily Recap: Wednesday, May 13 -->
@@ -476,7 +263,7 @@
                     <span class="tag">Walt Disney World</span>
                 </div>
                 <h3>WDW Daily Recap: Wednesday, May 13</h3>
-                <p>How accurate were our WTI predictions for May 13? Overall MAE: 8.7. Animal Kingdom missed by -13.8 WTI points.</p>
+                <p>Our forecast WTI compared with the actual WTI at Walt Disney World on May 13.</p>
                 <span class="read-more">Read article &rarr;</span>
             </a>
             <!-- Article — WDW Daily Recap: Tuesday, May 12 -->
@@ -488,7 +275,7 @@
                     <span class="tag">Walt Disney World</span>
                 </div>
                 <h3>WDW Daily Recap: Tuesday, May 12</h3>
-                <p>How accurate were our WTI predictions for May 12? Overall MAE: 9.4. Animal Kingdom missed by -16.6 WTI points.</p>
+                <p>Our forecast WTI compared with the actual WTI at Walt Disney World on May 12.</p>
                 <span class="read-more">Read article &rarr;</span>
             </a>
             <!-- Article — WDW Daily Recap: Monday, May 11 -->
@@ -500,7 +287,7 @@
                     <span class="tag">Walt Disney World</span>
                 </div>
                 <h3>WDW Daily Recap: Monday, May 11</h3>
-                <p>How accurate were our WTI predictions for May 11? Overall MAE: 5.2. Animal Kingdom missed by -9.5 WTI points.</p>
+                <p>Our forecast WTI compared with the actual WTI at Walt Disney World on May 11.</p>
                 <span class="read-more">Read article &rarr;</span>
             </a>
             <!-- Article — WDW Daily Recap: Sunday, May 10 -->
@@ -512,7 +299,7 @@
                     <span class="tag">Walt Disney World</span>
                 </div>
                 <h3>WDW Daily Recap: Sunday, May 10</h3>
-                <p>How accurate were our WTI predictions for May 10? Overall MAE: 7.9. Animal Kingdom missed by -13.6 WTI points.</p>
+                <p>Our forecast WTI compared with the actual WTI at Walt Disney World on May 10.</p>
                 <span class="read-more">Read article &rarr;</span>
             </a>
             <!-- Article — WDW Daily Recap: Saturday, May 9 -->
@@ -524,7 +311,7 @@
                     <span class="tag">Walt Disney World</span>
                 </div>
                 <h3>WDW Daily Recap: Saturday, May 9</h3>
-                <p>How accurate were our WTI predictions for May 9? Overall MAE: 5.7. Animal Kingdom missed by -7.3 WTI points.</p>
+                <p>Our forecast WTI compared with the actual WTI at Walt Disney World on May 9.</p>
                 <span class="read-more">Read article &rarr;</span>
             </a>
             <!-- Article — WDW Daily Recap: Friday, May 8 -->
@@ -536,7 +323,7 @@
                     <span class="tag">Walt Disney World</span>
                 </div>
                 <h3>WDW Daily Recap: Friday, May 8</h3>
-                <p>How accurate were our WTI predictions for May 8? Overall MAE: 7.1. Animal Kingdom missed by -11.7 WTI points.</p>
+                <p>Our forecast WTI compared with the actual WTI at Walt Disney World on May 8.</p>
                 <span class="read-more">Read article &rarr;</span>
             </a>
             <!-- Article — WDW Daily Recap: Thursday, May 7 -->
@@ -548,7 +335,7 @@
                     <span class="tag">Walt Disney World</span>
                 </div>
                 <h3>WDW Daily Recap: Thursday, May 7</h3>
-                <p>How accurate were our WTI predictions for May 7? Overall MAE: 9.1. Hollywood Studios missed by -12.7 WTI points.</p>
+                <p>Our forecast WTI compared with the actual WTI at Walt Disney World on May 7.</p>
                 <span class="read-more">Read article &rarr;</span>
             </a>
             <!-- Article — WDW Daily Recap: Wednesday, May 6 -->
@@ -560,7 +347,7 @@
                     <span class="tag">Walt Disney World</span>
                 </div>
                 <h3>WDW Daily Recap: Wednesday, May 6</h3>
-                <p>How accurate were our WTI predictions for May 6? Overall MAE: 7.1. Animal Kingdom missed by -16.9 WTI points.</p>
+                <p>Our forecast WTI compared with the actual WTI at Walt Disney World on May 6.</p>
                 <span class="read-more">Read article &rarr;</span>
             </a>
             <!-- Article — WDW Daily Recap: Tuesday, May 5 -->
@@ -572,7 +359,7 @@
                     <span class="tag">Walt Disney World</span>
                 </div>
                 <h3>WDW Daily Recap: Tuesday, May 5</h3>
-                <p>How accurate were our WTI predictions for May 5? Overall MAE: 7.1. Animal Kingdom missed by -16.6 WTI points.</p>
+                <p>Our forecast WTI compared with the actual WTI at Walt Disney World on May 5.</p>
                 <span class="read-more">Read article &rarr;</span>
             </a>
             <!-- Article — WDW Daily Recap: Monday, May 4 -->
@@ -584,7 +371,7 @@
                     <span class="tag">Walt Disney World</span>
                 </div>
                 <h3>WDW Daily Recap: Monday, May 4</h3>
-                <p>How accurate were our WTI predictions for May 4? Overall MAE: 3.0. Animal Kingdom missed by -3.9 WTI points.</p>
+                <p>Our forecast WTI compared with the actual WTI at Walt Disney World on May 4.</p>
                 <span class="read-more">Read article &rarr;</span>
             </a>
             <!-- Article — WDW Daily Recap: Sunday, May 3 -->
@@ -596,7 +383,7 @@
                     <span class="tag">Walt Disney World</span>
                 </div>
                 <h3>WDW Daily Recap: Sunday, May 3</h3>
-                <p>How accurate were our WTI predictions for May 3? Overall MAE: 1.9. Animal Kingdom missed by -4.9 WTI points.</p>
+                <p>Our forecast WTI compared with the actual WTI at Walt Disney World on May 3.</p>
                 <span class="read-more">Read article &rarr;</span>
             </a>
             <!-- Article — WDW Daily Recap: Saturday, May 2 -->
@@ -608,7 +395,7 @@
                     <span class="tag">Walt Disney World</span>
                 </div>
                 <h3>WDW Daily Recap: Saturday, May 2</h3>
-                <p>How accurate were our WTI predictions for May 2? Overall MAE: 4.8. Animal Kingdom missed by -9.0 WTI points.</p>
+                <p>Our forecast WTI compared with the actual WTI at Walt Disney World on May 2.</p>
                 <span class="read-more">Read article &rarr;</span>
             </a>
             <!-- Article — WDW Daily Recap: Friday, May 1 -->
@@ -620,7 +407,7 @@
                     <span class="tag">Walt Disney World</span>
                 </div>
                 <h3>WDW Daily Recap: Friday, May 1</h3>
-                <p>How accurate were our WTI predictions for May 1? Overall MAE: 7.9. Animal Kingdom missed by -10.4 WTI points.</p>
+                <p>Our forecast WTI compared with the actual WTI at Walt Disney World on May 1.</p>
                 <span class="read-more">Read article &rarr;</span>
             </a>
             <!-- Article — WDW Daily Recap: Thursday, April 30 -->
@@ -632,7 +419,7 @@
                     <span class="tag">Walt Disney World</span>
                 </div>
                 <h3>WDW Daily Recap: Thursday, April 30</h3>
-                <p>How accurate were our WTI predictions for April 30? Overall MAE: 3.6. Hollywood Studios missed by -4.5 WTI points.</p>
+                <p>Our forecast WTI compared with the actual WTI at Walt Disney World on April 30.</p>
                 <span class="read-more">Read article &rarr;</span>
             </a>
             
@@ -669,7 +456,7 @@
                     <span class="blog-card-tag">Daily Recap</span>
                 </div>
                 <h2 style="font-size:17px;">WDW Daily Recap: Saturday, Apr 4</h2>
-                <p style="font-size:13px;">How accurate were our WTI predictions for April 4? Overall MAE: 3.5. Magic Kingdom was the biggest miss at -5.8 WTI points.</p>
+                <p style="font-size:13px;">Our forecast WTI compared with the actual WTI at Walt Disney World on April 4.</p>
             </a>
             <a href="wdw-daily-recap-2026-04-03.html" class="blog-card" style="padding:20px 24px;">
                 <div class="blog-card-meta">
@@ -679,7 +466,7 @@
                     <span class="blog-card-tag">Daily Recap</span>
                 </div>
                 <h2 style="font-size:17px;">WDW Daily Recap: Friday, Apr 3</h2>
-                <p style="font-size:13px;">How accurate were our WTI predictions for April 3? Overall MAE: 3.2. Magic Kingdom was the biggest miss at -4.8 WTI points.</p>
+                <p style="font-size:13px;">Our forecast WTI compared with the actual WTI at Walt Disney World on April 3.</p>
             </a>
             <a href="wdw-daily-recap-2026-04-02.html" class="blog-card" style="padding:20px 24px;">
                 <div class="blog-card-meta">
@@ -689,7 +476,7 @@
                     <span class="blog-card-tag">Daily Recap</span>
                 </div>
                 <h2 style="font-size:17px;">WDW Daily Recap: Thursday, Apr 2</h2>
-                <p style="font-size:13px;">How accurate were our WTI predictions for April 2? Overall MAE: 3.1. Animal Kingdom was the biggest miss at -4.7 WTI points.</p>
+                <p style="font-size:13px;">Our forecast WTI compared with the actual WTI at Walt Disney World on April 2.</p>
             </a>
             <a href="wdw-daily-recap-2026-04-01.html" class="blog-card" style="padding:20px 24px;">
                 <div class="blog-card-meta">
@@ -699,7 +486,7 @@
                     <span class="blog-card-tag">Daily Recap</span>
                 </div>
                 <h2 style="font-size:17px;">WDW Daily Recap: Wednesday, Apr 1</h2>
-                <p style="font-size:13px;">How accurate were our WTI predictions for April 1? Overall MAE: 7.2. Animal Kingdom was the biggest miss at +10.1 WTI points.</p>
+                <p style="font-size:13px;">Our forecast WTI compared with the actual WTI at Walt Disney World on April 1.</p>
             </a>
         </div>
 
@@ -735,7 +522,7 @@
                     <span class="tag">WTI</span>
                 </div>
                 <h3>Orlando Theme Parks This Week: March 11–17, 2026</h3>
-                <p>Spring break is here. We break down which Orlando parks are busiest this week — and which ones are surprisingly manageable. Spoiler: Epic Universe is packed, but Universal Studios Florida is a ghost town.</p>
+                <p>Our spring break outlook for Orlando's theme parks.</p>
                 <span class="read-more">Read article →</span>
             </a>
 
@@ -747,7 +534,7 @@
                     <span class="tag">WTI</span>
                 </div>
                 <h3>What is the Wait Time Index (WTI)?</h3>
-                <p>One number that summarizes how busy a theme park is on a given day. Learn how WTI distills crowd levels into a single score — and why it's more useful than raw wait times or 1-to-10 scales.</p>
+                <p>WTI is the average actual wait, in minutes, across a park's operating attractions that day.</p>
                 <span class="read-more">Read article →</span>
             </a>
 
@@ -759,51 +546,38 @@
                     <span class="tag">WTI</span>
                 </div>
                 <h3>A New Metric to Track Theme Park Crowds</h3>
-                <p>After two decades analyzing theme park wait times, I'm introducing a different approach. The Wait Time Index offers an alternative to traditional 1-to-10 crowd calendars — using real, comparable wait time data.</p>
+                <p>Fred introduces the Wait Time Index, an alternative to 1-to-10 crowd calendars.</p>
                 <span class="read-more">Read article →</span>
             </a>
         </div>
+        <p class="muted" style="margin-top:32px">Older posts grade our forecasts with an earlier yardstick.</p>
+        <p class="fine" style="margin-top:16px">Built by Fred and his AI bots.</p>
     </div>
 
-    <footer class="blog-footer">
-        <div class="footer-content">
-            <div class="footer-brand">
-                <img src="../../assets/icon.jpg" alt="" class="footer-icon">
-                <span>Theme Park Crowd Report</span>
-            </div>
-            <div class="footer-links">
-                <a href="/">HazeyData Hub</a>
-                <a href="/theme-park-crowd-report/">Home</a>
-                <a href="/theme-park-crowd-report/blog/">Blog</a>
-                <a href="/theme-park-crowd-report/pricing.html">Pricing</a>
-                <a href="/theme-park-crowd-report/bio.html">About</a>
-                <a href="https://discord.gg/2Estr7sbP7" target="_blank">Discord</a>
-                <a href="https://x.com/HazeyDataFred" target="_blank">Twitter</a>
-                <a href="mailto:fred@hazeydata.ai">Contact</a>
-            </div>
-            <p class="footer-copy">© 2026 hazeydata.ai</p>
-        </div>
-    </footer>
+    </main>
+<footer class="tp-footer">
+  <div class="wrap tp-footer-in">
+    <a class="tp-footer-brand" href="/theme-park-crowd-report/">
+      <img src="/assets/tpcr-icon-32.png" alt="" width="28" height="28">
+      <span>Theme Park Crowd Report</span>
+    </a>
+    <nav class="tp-footer-nav" aria-label="Footer">
+      <a href="/theme-park-crowd-report/">Overview</a>
+      <a href="/theme-park-crowd-report/year-view">Year view</a>
+      <a href="/theme-park-crowd-report/trip-planner">Trip Planner</a>
+      <a href="/theme-park-crowd-report/pricing">Pricing</a>
+      <a href="/theme-park-crowd-report/blog/">Blog</a>
+      <a href="/theme-park-crowd-report/bio">About</a>
+      <a href="/theme-park-crowd-report/contact">Contact</a>
+      <a href="/theme-park-crowd-report/api">API Access</a>
+      <a href="https://discord.gg/2Estr7sbP7" target="_blank" rel="noopener">Discord</a>
+      <a href="https://x.com/HazeyDataFred" target="_blank" rel="noopener">@HazeyDataFred</a>
+      <a href="mailto:fred@hazeydata.ai">Email</a>
+      <a href="/">HazeyData Hub</a>
+    </nav>
+    <p class="fine">© 2026 HazeyData — Fred Hazelton. All rights reserved.</p>
+  </div>
+</footer>
 
-    <script>
-        // Sticky nav
-        const nav = document.getElementById('blogNav');
-        window.addEventListener('scroll', () => {
-            nav.classList.toggle('scrolled', window.scrollY > 40);
-        });
-        // Hamburger
-        const hamburger = document.getElementById('blogHamburger');
-        const navLinks = document.getElementById('blogNavLinks');
-        hamburger.addEventListener('click', () => {
-            hamburger.classList.toggle('open');
-            navLinks.classList.toggle('open');
-        });
-        navLinks.querySelectorAll('a').forEach(a => {
-            a.addEventListener('click', () => {
-                hamburger.classList.remove('open');
-                navLinks.classList.remove('open');
-            });
-        });
-    </script>
 </body>
 </html>

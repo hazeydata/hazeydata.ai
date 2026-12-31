@@ -1,5 +1,6 @@
 import os
 import re
+import shutil
 import sqlite3
 import subprocess
 import sys
@@ -26,6 +27,42 @@ class BuildPublicSiteTest(unittest.TestCase):
                              "updates/tpcr/index.html"):
                 self.assertTrue(os.path.isfile(os.path.join(out, required)), required)
             self.assertFalse(os.path.exists(os.path.join(out, "functions")))
+
+
+class TripPlannerCheckoutBuildTest(unittest.TestCase):
+    def test_only_explicit_preview_build_contains_test_checkout(self):
+        cases = [
+            ("default", None, {}, False),
+            ("zero", "0", {}, False),
+            ("not exactly one", "true", {}, False),
+            ("preview", "1", {}, True),
+            ("production workflow", "1", {"GITHUB_ACTIONS": "true", "GITHUB_REF": "refs/heads/master"}, False),
+            ("production pages branch", "1", {"CF_PAGES_BRANCH": "master"}, False),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            for i, (name, flag, extra, enabled) in enumerate(cases):
+                with self.subTest(name=name):
+                    env = os.environ.copy()
+                    for key in ("TPCR_PREVIEW", "GITHUB_ACTIONS", "GITHUB_REF", "CF_PAGES_BRANCH"):
+                        env.pop(key, None)
+                    if flag is not None:
+                        env["TPCR_PREVIEW"] = flag
+                    env.update(extra)
+                    out = os.path.join(tmp, str(i))
+                    subprocess.run(["bash", BUILD, out], check=True, capture_output=True, env=env)
+                    folder = os.path.join(out, "theme-park-crowd-report", "trip-planner")
+                    with open(os.path.join(folder, "index.html"), encoding="utf-8") as f:
+                        html = f.read()
+                    with open(os.path.join(folder, "config.js"), encoding="utf-8") as f:
+                        config = f.read()
+                    self.assertIn("previewCheckout: " + ("true" if enabled else "false"), config)
+                    self.assertEqual(enabled, 'id="test-checkout-wrap"' in html)
+                    self.assertEqual(enabled, "Try test checkout" in html)
+                    self.assertIn('id="price-primary-cta"', html)
+                    with open(os.path.join(folder, "trip-planner.css"), encoding="utf-8") as f:
+                        css = f.read()
+                    self.assertRegex(css, r"\.tp-test-checkout-wrap\[hidden\]\s*\{\s*display:\s*none")
+                    shutil.rmtree(out)
 
 
 class CheckerTest(unittest.TestCase):

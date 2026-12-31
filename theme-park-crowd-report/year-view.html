@@ -1,1163 +1,325 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wait Time Index — Next 365 Days - HazeyData.ai</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            background-color: #2b2d31;
-            color: white;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            line-height: 1.6;
-            padding: 20px;
-            min-height: 100vh;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .header {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        .header h1 {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-            color: #ffffff;
-        }
-
-        .header .subtitle {
-            font-size: 1.1rem;
-            color: #b5bac1;
-            margin-bottom: 15px;
-        }
-
-        .header .date-range {
-            font-size: 0.9rem;
-            color: #80848e;
-            margin-bottom: 20px;
-        }
-
-        .back-link {
-            display: inline-block;
-            color: #00d4ff;
-            text-decoration: none;
-            font-size: 0.9rem;
-            margin-bottom: 20px;
-        }
-
-        .back-link:hover {
-            text-decoration: underline;
-        }
-
-        /* Enhanced park navigation */
-        .park-nav-container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 1.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .park-nav-main {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 2rem;
-            width: 100%;
-            max-width: 800px;
-        }
-
-        .park-nav-btn {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.75rem 1.5rem;
-            background: rgba(0, 212, 255, 0.08);
-            border: 1px solid rgba(0, 212, 255, 0.2);
-            border-radius: 8px;
-            color: #00d4ff;
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: all 0.2s ease;
-            white-space: nowrap;
-            backdrop-filter: blur(10px);
-            min-width: 140px;
-            justify-content: center;
-        }
-
-        .park-nav-btn:hover {
-            background: rgba(0, 212, 255, 0.15);
-            border-color: rgba(0, 212, 255, 0.4);
-            transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(0, 212, 255, 0.2);
-            color: #ffffff;
-        }
-
-        .park-nav-btn .nav-icon {
-            font-size: 0.8rem;
-            transition: transform 0.2s ease;
-        }
-
-        .park-nav-btn:hover .nav-icon {
-            transform: translateX(-2px);
-        }
-
-        .park-nav-btn.next:hover .nav-icon {
-            transform: translateX(2px);
-        }
-
-        .park-title-container {
-            flex: 1;
-            text-align: center;
-            margin: 0 2rem;
-        }
-
-        .park-title-container h1 {
-            margin: 0;
-            font-size: 2.5rem;
-            background: linear-gradient(135deg, #ffffff 0%, #00d4ff 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        /* Park selector */
-        .park-selector {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 0.5rem;
-            margin-top: 0.5rem;
-            padding: 1rem;
-            background: rgba(17, 29, 51, 0.6);
-            border-radius: 12px;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(0, 212, 255, 0.1);
-        }
-
-        .park-chip {
-            display: inline-block;
-            padding: 0.4rem 0.9rem;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
-            color: #b5bac1;
-            text-decoration: none;
-            font-size: 0.8rem;
-            font-weight: 500;
-            transition: all 0.2s ease;
-            white-space: nowrap;
-        }
-
-        .park-chip:hover {
-            background: rgba(0, 212, 255, 0.1);
-            border-color: rgba(0, 212, 255, 0.3);
-            color: #00d4ff;
-            transform: translateY(-1px);
-            box-shadow: 0 2px 8px rgba(0, 212, 255, 0.15);
-        }
-
-        .park-chip.active {
-            background: rgba(235, 66, 123, 0.2);
-            border-color: rgba(235, 66, 123, 0.4);
-            color: #ffffff;
-            box-shadow: 0 2px 8px rgba(235, 66, 123, 0.2);
-        }
-
-        .park-chip.active:hover {
-            background: rgba(235, 66, 123, 0.3);
-            border-color: rgba(235, 66, 123, 0.6);
-        }
-
-        .heatmap-container {
-            background: #111d33;
-            padding: 30px;
-            border-radius: 12px;
-            margin-bottom: 30px;
-            overflow-x: auto;
-        }
-
-        .heatmap-wrapper {
-            min-width: 800px;
-            position: relative;
-        }
-
-        .month-labels {
-            display: grid;
-            grid-template-columns: 30px repeat(53, 1fr);
-            gap: 2px;
-            margin-bottom: 5px;
-        }
-
-        .month-labels .spacer {
-            grid-column: 1;
-        }
-
-        .month-label {
-            font-size: 0.8rem;
-            color: #b5bac1;
-            text-align: center;
-            font-weight: 500;
-        }
-
-        .heatmap {
-            display: grid;
-            grid-template-columns: 30px repeat(53, 1fr);
-            gap: 2px;
-        }
-
-        .day-label {
-            font-size: 0.7rem;
-            color: #b5bac1;
-            text-align: right;
-            padding-right: 5px;
-            line-height: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-        }
-
-        .heatmap-cell {
-            width: 14px;
-            height: 14px;
-            border-radius: 2px;
-            cursor: pointer;
-            position: relative;
-            transition: all 0.2s ease;
-        }
-
-        .heatmap-cell:hover {
-            transform: scale(1.2);
-            border: 1px solid #ffffff;
-        }
-
-        .heatmap-cell.empty {
-            background: #1a1a1a;
-        }
-
-        .tooltip {
-            position: absolute;
-            background: #000000;
-            color: white;
-            padding: 8px 12px;
-            border-radius: 6px;
-            font-size: 0.8rem;
-            white-space: nowrap;
-            z-index: 1000;
-            pointer-events: none;
-            border: 1px solid #333;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
-        }
-
-        .legend-container {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            margin-top: 20px;
-            flex-wrap: wrap;
-        }
-
-        .legend-text {
-            font-size: 0.75rem;
-            color: #b5bac1;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .legend-scale {
-            width: 200px;
-            height: 14px;
-            border-radius: 3px;
-            background: linear-gradient(to right, #0a2f8f, #3c78d2, #d2c8dc, #f5b1c9, #eb427b, #a60038);
-        }
-
-        .stats-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 30px;
-            margin-bottom: 40px;
-        }
-
-        .stats-card {
-            background: #111d33;
-            padding: 25px;
-            border-radius: 12px;
-        }
-
-        .stats-card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 15px;
-            color: #ffffff;
-        }
-
-        .best-days-list {
-            list-style: none;
-        }
-
-        .best-days-list li {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 8px 0;
-            border-bottom: 1px solid #2b2d31;
-        }
-
-        .best-days-list li:last-child {
-            border-bottom: none;
-        }
-
-        .day-name {
-            color: #ffffff;
-            font-weight: 500;
-        }
-
-        .wti-value {
-            color: #00d4ff;
-            font-weight: bold;
-        }
-
-        .wti-description {
-            color: #80848e;
-            font-size: 0.9rem;
-            margin-left: 10px;
-        }
-
-        .peak-waits-container {
-            margin-top: 24px;
-            padding-top: 20px;
-            border-top: 1px solid #2b2d31;
-        }
-
-        .peak-waits-container h3 {
-            font-size: 1.1rem;
-            margin-bottom: 14px;
-            color: #ffffff;
-        }
-
-        .peak-waits-intro {
-            font-size: 0.85rem;
-            color: #80848e;
-            margin-bottom: 14px;
-            line-height: 1.4;
-        }
-
-        .peak-week-block {
-            margin-bottom: 14px;
-        }
-
-        .peak-week-block:last-child {
-            margin-bottom: 0;
-        }
-
-        .peak-week-label {
-            font-size: 0.82rem;
-            color: #b5bac1;
-            margin-bottom: 5px;
-            font-weight: 600;
-        }
-
-        .peak-rides-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 4px 12px;
-            font-size: 0.82rem;
-            color: #b5bac1;
-        }
-
-        .peak-rides-row .ride-name {
-            color: #ffffff;
-        }
-
-        .peak-rides-row .ride-wait {
-            color: #ff6b8a;
-            font-weight: 600;
-        }
-
-        .cta {
-            text-align: center;
-            background: #111d33;
-            padding: 30px;
-            border-radius: 12px;
-            margin-top: 40px;
-        }
-
-        .cta h3 {
-            font-size: 1.5rem;
-            margin-bottom: 15px;
-            color: #ffffff;
-        }
-
-        .cta p {
-            color: #b5bac1;
-            margin-bottom: 20px;
-            font-size: 1.1rem;
-        }
-
-        .discord-button {
-            display: inline-block;
-            background: #5865f2;
-            color: white;
-            padding: 12px 30px;
-            text-decoration: none;
-            border-radius: 6px;
-            font-weight: 600;
-            transition: background 0.3s ease;
-        }
-
-        .discord-button:hover {
-            background: #4752c4;
-        }
-
-        @media (max-width: 768px) {
-            .container {
-                padding: 0 10px;
-            }
-
-            .header h1 {
-                font-size: 2rem;
-            }
-
-            .park-nav-main {
-                flex-direction: column;
-                gap: 1rem;
-            }
-
-            .park-title-container {
-                margin: 0;
-                order: -1;
-            }
-
-            .park-title-container h1 {
-                font-size: 2rem;
-            }
-
-            .park-nav-btn {
-                min-width: 200px;
-                padding: 0.8rem 1.5rem;
-            }
-
-            .park-selector {
-                margin: 0 -1rem;
-                border-radius: 8px;
-            }
-
-            .park-chip {
-                font-size: 0.75rem;
-                padding: 0.35rem 0.8rem;
-            }
-
-            .heatmap-container {
-                padding: 20px;
-            }
-
-            .stats-container {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-
-            .legend-container {
-                flex-direction: column;
-                gap: 10px;
-            }
-
-            .heatmap-wrapper {
-                min-width: 600px;
-            }
-
-            .month-labels,
-            .heatmap {
-                grid-template-columns: 25px repeat(53, 1fr);
-            }
-
-            .heatmap-cell {
-                width: 10px;
-                height: 10px;
-            }
-
-            .legend-scale {
-                width: 150px;
-                height: 12px;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wait Time Index — Next 365 Days | Theme Park Crowd Report</title>
+  <meta name="description" content="Free 365-day Wait Time Index (WTI) crowd calendar for Disney and Universal parks.">
+  <meta name="theme-color" content="#FBF8F2">
+  <link rel="canonical" href="https://hazeydata.ai/theme-park-crowd-report/year-view">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hazeydata.ai/theme-park-crowd-report/year-view">
+  <meta property="og:title" content="Wait Time Index — Next 365 Days | Theme Park Crowd Report">
+  <meta property="og:description" content="Free 365-day Wait Time Index (WTI) crowd calendar for Disney and Universal parks.">
+  <meta property="og:image" content="https://hazeydata.ai/assets/tpcr-discord-card-1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Wait Time Index — Next 365 Days | Theme Park Crowd Report">
+  <meta name="twitter:description" content="Free 365-day Wait Time Index (WTI) crowd calendar for Disney and Universal parks.">
+  <meta name="twitter:image" content="https://hazeydata.ai/assets/tpcr-discord-card-1200x630.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/tpcr-icon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/tpcr-icon-180.png">
+  <link rel="stylesheet" href="/assets/fonts/fonts.css">
+  <link rel="stylesheet" href="/theme-park-crowd-report/tpcr-daylight.css">
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <a href="/theme-park-crowd-report/" class="back-link">← Back to Theme Park Crowd Report</a>
-            <div class="park-nav-container">
-                <div class="park-nav-main">
-                    <a id="prev-park" href="#" class="park-nav-btn">
-                        <span class="nav-icon">←</span>
-                        <span id="prev-park-name">Magic Kingdom</span>
-                    </a>
-                    <div class="park-title-container">
-                        <h1 id="park-title">Magic Kingdom</h1>
-                    </div>
-                    <a id="next-park" href="#" class="park-nav-btn next">
-                        <span id="next-park-name">Magic Kingdom</span>
-                        <span class="nav-icon">→</span>
-                    </a>
-                </div>
-                <div class="park-selector" id="park-selector">
-                    <!-- Park chips will be generated by JavaScript -->
-                </div>
-            </div>
-            <div class="subtitle">Wait Time Index (WTI) — Next 365 Days</div>
-            <div class="date-range" id="date-range">Loading...</div>
-        </div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="tp-header">
+  <div class="wrap tp-header-in">
+    <a class="tp-brand" href="/theme-park-crowd-report/">
+      <img src="/assets/tpcr-icon-32.png" alt="" width="32" height="32">
+      <span>Theme Park Crowd Report</span>
+    </a>
+    <nav class="tp-nav" aria-label="Theme Park Crowd Report">
+      <a href="/theme-park-crowd-report/">Overview</a><a href="/theme-park-crowd-report/year-view" aria-current="page">Year view</a><a href="/theme-park-crowd-report/trip-planner">Trip Planner</a><a href="/theme-park-crowd-report/pricing">Pricing</a><a href="/theme-park-crowd-report/blog/">Blog</a><a href="https://discord.gg/2Estr7sbP7" target="_blank" rel="noopener">Discord</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="wrap hero hero-single" aria-labelledby="yv-heading">
+    <div class="hero-copy">
+      <p class="eyebrow" id="yv-eyebrow">Crowd calendar · Generated 2026-12-31</p>
+      <h1 id="yv-heading">WTI for the next 365 days</h1>
+      <p class="lede">WTI is the average actual wait, in minutes, across a park's operating attractions that day.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/theme-park-crowd-report/#waitlist">Join the waitlist</a>
+        <a class="text-link" href="https://discord.gg/2Estr7sbP7" target="_blank" rel="noopener">Daily crowd report on Discord</a>
+      </div>
+      <p class="fine">Trip Planner coming January 2027. We'll email you when it opens.</p>
+    </div>
+  </section>
 
-        <div class="heatmap-container">
-            <div class="heatmap-wrapper">
-                <div class="month-labels" id="month-labels">
-                    <div class="spacer"></div>
-                </div>
-                <div class="heatmap" id="heatmap"></div>
-                <div class="legend-container">
-                    <span class="legend-text">Shorter Waits</span>
-                    <div class="legend-scale"></div>
-                    <span class="legend-text">Longer Waits</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="stats-container">
-            <div class="stats-card">
-                <h3>🎯 Best Weeks to Visit</h3>
-                <ul class="best-days-list" id="best-weeks-list"></ul>
-                <h3 style="margin-top: 20px;">🚫 Busiest Weeks to Avoid</h3>
-                <ul class="best-days-list" id="worst-weeks-list"></ul>
-            </div>
-            <div class="stats-card">
-                <h3>📊 WTI Insights</h3>
-                <div id="crowd-insights"></div>
-                <div id="peak-waits-section"></div>
-            </div>
-        </div>
-
-        <div class="cta">
-            <h3>Stay Ahead of the Long Lines</h3>
-            <p>Get daily wait time forecasts and predictions in our free Discord</p>
-            <a href="https://discord.gg/2Estr7sbP7" class="discord-button">Join the Discord for Free Alerts</a>
-        </div>
+  <section class="wrap section" aria-label="Park crowd calendar">
+    <div class="card park-switch">
+      <button class="btn btn-secondary" id="prev-park" type="button" aria-label="Previous park">←</button>
+      <div class="park-select-wrap">
+        <label for="park-select" class="sr-only">Choose a park</label>
+        <select id="park-select" class="park-select"></select>
+      </div>
+      <button class="btn btn-secondary" id="next-park" type="button" aria-label="Next park">→</button>
     </div>
 
-    <script>
-        // Park names mapping
-        const PARK_NAMES = {
-            'MK': 'Magic Kingdom',
-            'EP': 'EPCOT',
-            'HS': 'Hollywood Studios',
-            'AK': 'Animal Kingdom',
-            'DL': 'Disneyland',
-            'CA': 'California Adventure',
-            'UF': 'Universal Studios Florida',
-            'IA': 'Islands of Adventure',
-            'EU': 'Epic Universe',
-            'UH': 'Universal Hollywood',
-            'TDL': 'Tokyo Disneyland',
-            'TDS': 'Tokyo DisneySea'
-        };
+    <div class="card">
+      <div id="yv-detail" class="yv-detail" role="status" aria-live="polite">Select a day to see its forecast WTI.</div>
+      <div id="yv-months" class="months" style="margin-top:24px" aria-label="Monthly crowd calendar">Loading forecast calendar...</div>
+      <div class="legend">
+        <p class="legend-ends"><span>Shorter waits</span><span>Longer waits</span></p>
+        <ol class="legend-list">
+          <li><span class="sw lv0" aria-hidden="true"></span>Shortest waits</li>
+          <li><span class="sw lv1" aria-hidden="true"></span>Short waits</li>
+          <li><span class="sw lv2" aria-hidden="true"></span>Below average</li>
+          <li><span class="sw lv3" aria-hidden="true"></span>Moderate waits</li>
+          <li><span class="sw lv4" aria-hidden="true"></span>Long waits</li>
+          <li><span class="sw lv5" aria-hidden="true"></span>Very long waits</li>
+        </ol>
+        <p class="fine">Each day gets one of six labels, from shortest to longest waits, by comparing its forecast WTI with that park's historical daily WTI.</p>
+      </div>
+    </div>
+    <p class="fine" id="yv-source">Source: Theme Park Crowd Report, generated 2026-12-31.</p>
+  </section>
 
-        // Benedictus color anchors — mapped to per-park percentiles
-        // p5 → deep blue (ghost town for this park)
-        // p25 → blue
-        // median → lavender/white (normal day)
-        // p75 → light pink
-        // p95 → deep red (avoid if you can)
-        // Beyond p95 → extreme dark
-        const BENEDICTUS_COLORS = [
-            { pct: 0.00, color: [10, 47, 143] },     // deep blue (≤ p5)
-            { pct: 0.05, color: [10, 47, 143] },     // deep blue (p5)
-            { pct: 0.25, color: [60, 120, 210] },    // blue (p25)
-            { pct: 0.50, color: [210, 200, 220] },   // lavender/white (median)
-            { pct: 0.75, color: [245, 140, 175] },   // pink (p75)
-            { pct: 0.95, color: [166, 0, 56] },      // deep red (p95)
-            { pct: 1.00, color: [80, 0, 30] },       // extreme (max)
-        ];
+  <section class="wrap section" aria-labelledby="daylist-heading">
+    <h2 id="daylist-heading">Next 14 days</h2>
+    <p class="muted">Forecast WTI, in minutes.</p>
+    <ol id="yv-daylist" class="daylist"></ol>
+  </section>
 
-        // Per-park distribution data — loaded from distributions.json
-        let parkDistribution = null;
+  <section class="wrap section" aria-label="Best and busiest weeks">
+    <div class="weeks-grid">
+      <section class="card">
+        <h2>Weeks with the lowest WTI</h2>
+        <ol id="best-weeks-list" class="wk-list"></ol>
+      </section>
+      <section class="card">
+        <h2>Weeks with the highest WTI</h2>
+        <ol id="worst-weeks-list" class="wk-list"></ol>
+        <div id="peak-waits-section"></div>
+      </section>
+    </div>
+  </section>
 
-        // WTI descriptions — now relative to the park
-        function getWTIDescription(wti) {
-            if (!parkDistribution) {
-                // Fallback if no distribution loaded
-                if (wti <= 15) return "Short waits";
-                if (wti <= 22) return "Below average waits";
-                if (wti <= 28) return "Moderate waits";
-                if (wti <= 34) return "Long waits";
-                return "Very long waits";
-            }
-            const d = parkDistribution;
-            if (wti <= d.p5) return "Shortest waits";
-            if (wti <= d.p25) return "Short waits";
-            if (wti <= d.median) return "Below average";
-            if (wti <= d.p75) return "Moderate waits";
-            if (wti <= d.p95) return "Long waits";
-            return "Very long waits";
+  <section class="wrap section" aria-labelledby="yv-bottom-heading">
+    <div class="card about-strip">
+      <h2 id="yv-bottom-heading">Want the daily crowd report?</h2>
+      <a class="text-link" href="https://discord.gg/2Estr7sbP7" target="_blank" rel="noopener">Daily crowd report on Discord</a>
+    </div>
+  </section>
+  <div class="wrap" style="padding-bottom:48px"><p class="fine">Built by Fred and his AI bots.</p></div>
+</main>
+<footer class="tp-footer">
+  <div class="wrap tp-footer-in">
+    <a class="tp-footer-brand" href="/theme-park-crowd-report/">
+      <img src="/assets/tpcr-icon-32.png" alt="" width="28" height="28">
+      <span>Theme Park Crowd Report</span>
+    </a>
+    <nav class="tp-footer-nav" aria-label="Footer">
+      <a href="/theme-park-crowd-report/">Overview</a>
+      <a href="/theme-park-crowd-report/year-view">Year view</a>
+      <a href="/theme-park-crowd-report/trip-planner">Trip Planner</a>
+      <a href="/theme-park-crowd-report/pricing">Pricing</a>
+      <a href="/theme-park-crowd-report/blog/">Blog</a>
+      <a href="/theme-park-crowd-report/bio">About</a>
+      <a href="/theme-park-crowd-report/contact">Contact</a>
+      <a href="/theme-park-crowd-report/api">API Access</a>
+      <a href="https://discord.gg/2Estr7sbP7" target="_blank" rel="noopener">Discord</a>
+      <a href="https://x.com/HazeyDataFred" target="_blank" rel="noopener">@HazeyDataFred</a>
+      <a href="mailto:fred@hazeydata.ai">Email</a>
+      <a href="/">HazeyData Hub</a>
+    </nav>
+    <p class="fine">© 2026 HazeyData — Fred Hazelton. All rights reserved.</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var PARKS = [
+    { code: 'MK', name: 'Magic Kingdom' },
+    { code: 'EP', name: 'EPCOT' },
+    { code: 'HS', name: 'Hollywood Studios' },
+    { code: 'AK', name: 'Animal Kingdom' },
+    { code: 'DL', name: 'Disneyland' },
+    { code: 'CA', name: 'California Adventure' },
+    { code: 'UF', name: 'Universal Studios Florida' },
+    { code: 'IA', name: 'Islands of Adventure' },
+    { code: 'EU', name: 'Epic Universe' },
+    { code: 'UH', name: 'Universal Studios Hollywood' },
+    { code: 'TDL', name: 'Tokyo Disneyland' },
+    { code: 'TDS', name: 'Tokyo DisneySea' }
+  ];
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var SHORT_MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var SHORT_DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var DATA_BASE = '/theme-park-crowd-report/year-view-data';
+  var distributions = null;
+  var currentIndex = 0;
+
+  var sel = document.getElementById('park-select');
+  PARKS.forEach(function (p, i) {
+    var opt = document.createElement('option');
+    opt.value = p.code;
+    opt.textContent = p.name;
+    sel.appendChild(opt);
+  });
+
+  function parseIso(iso) {
+    var p = iso.split('-').map(Number);
+    return new Date(Date.UTC(p[0], p[1] - 1, p[2]));
+  }
+  function fmtLong(iso) {
+    var d = parseIso(iso);
+    return SHORT_DAYS[d.getUTCDay()] + ', ' + SHORT_MONTHS[d.getUTCMonth()] + ' ' + d.getUTCDate() + ', ' + d.getUTCFullYear();
+  }
+  function fmtWeek(d) {
+    return 'Week of ' + SHORT_MONTHS[d.getUTCMonth()] + ' ' + d.getUTCDate();
+  }
+  function classify(wti, dist) {
+    if (!dist) {
+      if (wti <= 15) return ['Short waits', 1];
+      if (wti <= 22) return ['Below average', 2];
+      if (wti <= 28) return ['Moderate waits', 3];
+      if (wti <= 34) return ['Long waits', 4];
+      return ['Very long waits', 5];
+    }
+    if (wti <= dist.p5) return ['Shortest waits', 0];
+    if (wti <= dist.p25) return ['Short waits', 1];
+    if (wti <= dist.median) return ['Below average', 2];
+    if (wti <= dist.p75) return ['Moderate waits', 3];
+    if (wti <= dist.p95) return ['Long waits', 4];
+    return ['Very long waits', 5];
+  }
+
+  function renderCalendar(parkData, dist) {
+    var daysMap = {};
+    parkData.days.forEach(function (x) { daysMap[x.date] = x.wti; });
+    var first = parseIso(parkData.days[0].date);
+    var last = parseIso(parkData.days[parkData.days.length - 1].date);
+    var y = first.getUTCFullYear(), m = first.getUTCMonth();
+    var endY = last.getUTCFullYear(), endM = last.getUTCMonth();
+    var detail = document.getElementById('yv-detail');
+    var firstRow = parkData.days[0];
+    var firstCls = classify(firstRow.wti, dist);
+    detail.textContent = fmtLong(firstRow.date) + ' — WTI ' + Number(firstRow.wti).toFixed(1) + ' min (' + firstCls[0] + ')';
+
+    var html = [];
+    while (y < endY || (y === endY && m <= endM)) {
+      var lead = new Date(Date.UTC(y, m, 1)).getUTCDay();
+      var daysInMonth = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+      var cells = [];
+      for (var k = 0; k < lead; k++) cells.push('<span class="mc empty" aria-hidden="true"></span>');
+      for (var dd = 1; dd <= daysInMonth; dd++) {
+        var iso = y + '-' + String(m + 1).padStart(2, '0') + '-' + String(dd).padStart(2, '0');
+        if (Object.prototype.hasOwnProperty.call(daysMap, iso)) {
+          var w = daysMap[iso];
+          var cls = classify(w, dist);
+          var tip = fmtLong(iso) + ' — WTI ' + Number(w).toFixed(1) + ' min (' + cls[0] + ')';
+          cells.push('<span class="mc lv' + cls[1] + '" tabindex="0" role="button" data-date="' + iso + '" data-tip="' + tip + '" title="' + tip + '">' + dd + '</span>');
+        } else {
+          cells.push('<span class="mc none" aria-hidden="true">' + dd + '</span>');
         }
+      }
+      html.push(
+        '<section class="month"><h3>' + MONTHS[m] + ' ' + y + '</h3>' +
+        '<div class="mgrid dows" aria-hidden="true"><span class="dw">S</span><span class="dw">M</span><span class="dw">T</span><span class="dw">W</span><span class="dw">T</span><span class="dw">F</span><span class="dw">S</span></div>' +
+        '<div class="mgrid">' + cells.join('') + '</div></section>'
+      );
+      m++;
+      if (m === 12) { m = 0; y++; }
+    }
+    var container = document.getElementById('yv-months');
+    container.innerHTML = html.join('');
+    container.querySelectorAll('.mc[data-tip]').forEach(function (el) {
+      function show() { detail.textContent = el.getAttribute('data-tip'); }
+      el.addEventListener('click', show);
+      el.addEventListener('focus', show);
+      el.addEventListener('mouseenter', show);
+    });
+  }
 
-        function interpolateColor(wti, minWti, maxWti) {
-            // Per-park percentile-based color mapping
-            // Convert WTI to a percentile position within the park's historical distribution
-            let pct;
-            if (parkDistribution) {
-                const d = parkDistribution;
-                // Map WTI to approximate percentile using distribution anchors
-                const anchors = [
-                    { wti: d.min, pct: 0.00 },
-                    { wti: d.p5,  pct: 0.05 },
-                    { wti: d.p25, pct: 0.25 },
-                    { wti: d.median, pct: 0.50 },
-                    { wti: d.p75, pct: 0.75 },
-                    { wti: d.p95, pct: 0.95 },
-                    { wti: d.max, pct: 1.00 },
-                ];
-                
-                // Clamp to range
-                if (wti <= anchors[0].wti) {
-                    pct = 0;
-                } else if (wti >= anchors[anchors.length - 1].wti) {
-                    pct = 1;
-                } else {
-                    // Interpolate between anchors
-                    for (let i = 0; i < anchors.length - 1; i++) {
-                        if (wti >= anchors[i].wti && wti <= anchors[i + 1].wti) {
-                            const range = anchors[i + 1].wti - anchors[i].wti;
-                            const frac = range > 0 ? (wti - anchors[i].wti) / range : 0;
-                            pct = anchors[i].pct + frac * (anchors[i + 1].pct - anchors[i].pct);
-                            break;
-                        }
-                    }
-                }
-            } else {
-                // Fallback: linear scale within current data range
-                pct = maxWti > minWti ? (wti - minWti) / (maxWti - minWti) : 0.5;
-            }
+  function renderDayList(parkData, dist) {
+    var list = document.getElementById('yv-daylist');
+    list.innerHTML = parkData.days.slice(0, 14).map(function (x) {
+      var cls = classify(x.wti, dist);
+      return '<li><span class="sw lv' + cls[1] + '" aria-hidden="true"></span>' +
+        '<span class="dl-day">' + fmtLong(x.date) + '</span>' +
+        '<span class="dl-val">' + Number(x.wti).toFixed(1) + ' min</span>' +
+        '<span class="dl-lab">' + cls[0] + '</span></li>';
+    }).join('');
+  }
 
-            // Map percentile to Benedictus color
-            let lower = BENEDICTUS_COLORS[0];
-            let upper = BENEDICTUS_COLORS[BENEDICTUS_COLORS.length - 1];
+  function renderWeeks(parkData, dist) {
+    var weeks = {};
+    parkData.days.forEach(function (x) {
+      var d = parseIso(x.date);
+      var dow = d.getUTCDay();
+      var mon = new Date(d);
+      mon.setUTCDate(mon.getUTCDate() - ((dow + 6) % 7));
+      var key = mon.toISOString().slice(0, 10);
+      if (!weeks[key]) weeks[key] = { start: mon, key: key, sum: 0, count: 0 };
+      weeks[key].sum += Number(x.wti);
+      weeks[key].count++;
+    });
+    var list = Object.values(weeks).filter(function (w) { return w.count >= 5; }).map(function (w) {
+      return { start: w.start, key: w.key, avg: Math.round(w.sum / w.count) };
+    });
+    var best = list.slice().sort(function (a, b) { return a.avg - b.avg; }).slice(0, 5);
+    var worst = list.slice().sort(function (a, b) { return b.avg - a.avg; }).slice(0, 5);
 
-            for (let i = 0; i < BENEDICTUS_COLORS.length - 1; i++) {
-                if (pct >= BENEDICTUS_COLORS[i].pct && pct <= BENEDICTUS_COLORS[i + 1].pct) {
-                    lower = BENEDICTUS_COLORS[i];
-                    upper = BENEDICTUS_COLORS[i + 1];
-                    break;
-                }
-            }
+    document.getElementById('best-weeks-list').innerHTML = best.map(function (w) {
+      var cls = classify(w.avg, dist);
+      return '<li><span>' + fmtWeek(w.start) + '</span><span><strong>WTI ' + w.avg + '</strong> <span class="muted">(' + cls[0] + ')</span></span></li>';
+    }).join('');
 
-            const range = upper.pct - lower.pct;
-            const factor = range > 0 ? (pct - lower.pct) / range : 0;
-            const r = Math.round(lower.color[0] + (upper.color[0] - lower.color[0]) * factor);
-            const g = Math.round(lower.color[1] + (upper.color[1] - lower.color[1]) * factor);
-            const b = Math.round(lower.color[2] + (upper.color[2] - lower.color[2]) * factor);
+    document.getElementById('worst-weeks-list').innerHTML = worst.map(function (w) {
+      var cls = classify(w.avg, dist);
+      return '<li><span>' + fmtWeek(w.start) + '</span><span><strong>WTI ' + w.avg + '</strong> <span class="muted">(' + cls[0] + ')</span></span></li>';
+    }).join('');
 
-            return `rgb(${r}, ${g}, ${b})`;
-        }
+    var peaks = parkData.headliner_peaks || {};
+    var withPeaks = worst.filter(function (w) { return peaks[w.key] && peaks[w.key].length; }).slice(0, 3);
+    var peakEl = document.getElementById('peak-waits-section');
+    if (withPeaks.length) {
+      peakEl.innerHTML = '<div class="peak-block"><h3>Peak ride waits in the highest-WTI weeks</h3>' +
+        withPeaks.map(function (w) {
+          var rides = peaks[w.key].map(function (r) { return '<span><strong>' + r.ride + ':</strong> ' + r.peak + ' min</span>'; }).join('');
+          return '<div class="peak-week"><strong>' + fmtWeek(w.start) + '</strong><div class="peak-rides">' + rides + '</div></div>';
+        }).join('') + '</div>';
+    } else {
+      peakEl.innerHTML = '';
+    }
+  }
 
-        function generateSampleData(startDate) {
-            const data = [];
-            const currentDate = new Date(startDate);
-            
-            for (let i = 0; i < 365; i++) {
-                const date = new Date(currentDate);
-                date.setDate(date.getDate() + i);
-                
-                const month = date.getMonth() + 1;
-                const dayOfWeek = date.getDay();
-                
-                let baseWti;
-                
-                // Seasonal patterns
-                if (month === 9) {
-                    // September - lowest wait times
-                    baseWti = 15 + Math.random() * 3; // 15-18
-                } else if (month === 12 || month === 1) {
-                    // December/January - holidays highest
-                    baseWti = 28 + Math.random() * 7; // 28-35
-                } else if (month >= 6 && month <= 8) {
-                    // Summer - moderate
-                    baseWti = 22 + Math.random() * 4; // 22-26
-                } else if (month >= 3 && month <= 4) {
-                    // Spring break bump
-                    baseWti = 24 + Math.random() * 6; // 24-30
-                } else {
-                    // Other months
-                    baseWti = 18 + Math.random() * 8; // 18-26
-                }
-                
-                // Weekend adjustments
-                if (dayOfWeek === 0 || dayOfWeek === 6) {
-                    baseWti += 3 + Math.random() * 3; // Weekend boost
-                }
-                
-                // Holiday adjustments
-                const dateStr = `${month.toString().padStart(2, '0')}-${date.getDate().toString().padStart(2, '0')}`;
-                const holidays = ['01-01', '07-04', '10-31', '11-28', '12-25'];
-                if (holidays.includes(dateStr)) {
-                    baseWti += 8 + Math.random() * 5;
-                }
-                
-                data.push({
-                    date: new Date(date),
-                    wti: Math.round(Math.min(65, Math.max(8, baseWti)))
-                });
-            }
-            
-            return data;
-        }
+  async function loadPark(idx) {
+    currentIndex = (idx + PARKS.length) % PARKS.length;
+    var park = PARKS[currentIndex];
+    sel.value = park.code;
+    try {
+      if (!distributions) {
+        var dr = await fetch(DATA_BASE + '/distributions.json');
+        if (dr.ok) distributions = await dr.json();
+      }
+      var res = await fetch(DATA_BASE + '/' + park.code + '.json');
+      if (!res.ok) throw new Error('Failed to load');
+      var data = await res.json();
+      var dist = distributions ? (distributions[park.code] || distributions.ALL) : null;
+      document.getElementById('yv-eyebrow').textContent = 'Crowd calendar · Generated ' + (data.generated || '');
+      document.getElementById('yv-source').innerHTML = 'Source: Theme Park Crowd Report, generated ' + (data.generated || '') + '.';
+      renderCalendar(data, dist);
+      renderDayList(data, dist);
+      renderWeeks(data, dist);
+    } catch (_e) {
+      document.getElementById('yv-months').textContent = 'Could not load forecast data for ' + park.name + ' right now.';
+    }
+  }
 
-        function getQueryParam(name) {
-            const urlParams = new URLSearchParams(window.location.search);
-            return urlParams.get(name);
-        }
+  document.getElementById('prev-park').addEventListener('click', function () { loadPark(currentIndex - 1); });
+  document.getElementById('next-park').addEventListener('click', function () { loadPark(currentIndex + 1); });
+  sel.addEventListener('change', function () {
+    var i = PARKS.findIndex(function (p) { return p.code === sel.value; });
+    if (i >= 0) loadPark(i);
+  });
 
-        function formatDate(date) {
-            const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-            
-            return `${days[date.getDay()]} ${months[date.getMonth()]} ${date.getDate()}`;
-        }
-
-        function createTooltip() {
-            const tooltip = document.createElement('div');
-            tooltip.className = 'tooltip';
-            tooltip.style.display = 'none';
-            document.body.appendChild(tooltip);
-            return tooltip;
-        }
-
-        function showTooltip(tooltip, event, content) {
-            tooltip.textContent = content;
-            tooltip.style.display = 'block';
-            
-            const rect = tooltip.getBoundingClientRect();
-            const x = event.pageX - rect.width / 2;
-            const y = event.pageY - rect.height - 10;
-            
-            tooltip.style.left = Math.max(10, Math.min(x, window.innerWidth - rect.width - 10)) + 'px';
-            tooltip.style.top = Math.max(10, y) + 'px';
-        }
-
-        function hideTooltip(tooltip) {
-            tooltip.style.display = 'none';
-        }
-
-        function renderHeatmap(data) {
-            
-            const heatmap = document.getElementById('heatmap');
-            const monthLabels = document.getElementById('month-labels');
-            
-            // Calculate min/max WTI for per-park scaling
-            const wtiValues = data.map(d => d.wti);
-            const minWti = Math.min(...wtiValues);
-            const maxWti = Math.max(...wtiValues);
-            
-            // Legend is now static CSS — no JS needed
-            
-            // Create tooltip
-            const tooltip = createTooltip();
-            
-            // Clear existing content
-            heatmap.innerHTML = '';
-            
-            // Start from the Sunday of the week containing the first data point
-            const startDate = new Date(data[0].date);
-            const gridStart = new Date(startDate);
-            gridStart.setDate(gridStart.getDate() - gridStart.getDay()); // Back to Sunday
-            
-            // Calculate how many weeks we need (365 days + partial weeks on each end)
-            const lastDate = data[data.length - 1].date;
-            const totalDays = Math.ceil((lastDate - gridStart) / (1000 * 60 * 60 * 24)) + 1;
-            const totalWeeks = Math.ceil(totalDays / 7);
-            
-            // Create month labels
-            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-            let currentMonth = -1;
-            
-            for (let week = 0; week < totalWeeks; week++) {
-                const weekStart = new Date(gridStart);
-                weekStart.setDate(weekStart.getDate() + week * 7);
-                
-                if (weekStart.getMonth() !== currentMonth) {
-                    currentMonth = weekStart.getMonth();
-                    const monthLabel = document.createElement('div');
-                    monthLabel.className = 'month-label';
-                    monthLabel.textContent = months[currentMonth];
-                    monthLabel.style.gridColumn = week + 2;
-                    monthLabels.appendChild(monthLabel);
-                }
-            }
-            
-            // Day labels
-            const dayLabels = ['', 'M', '', 'W', '', 'F', 'S'];
-            for (let day = 0; day < 7; day++) {
-                const dayLabel = document.createElement('div');
-                dayLabel.className = 'day-label';
-                dayLabel.textContent = dayLabels[day];
-                dayLabel.style.gridRow = day + 1;
-                dayLabel.style.gridColumn = 1;
-                heatmap.appendChild(dayLabel);
-            }
-            
-            // Create data lookup by date
-            const dataByDate = {};
-            data.forEach(d => {
-                const dateKey = d.date.toISOString().split('T')[0];
-                dataByDate[dateKey] = d;
-            });
-            
-            // Create heatmap cells
-            for (let week = 0; week < totalWeeks; week++) {
-                for (let day = 0; day < 7; day++) {
-                    const cell = document.createElement('div');
-                    cell.className = 'heatmap-cell';
-                    cell.style.gridRow = day + 1;
-                    cell.style.gridColumn = week + 2;
-                    
-                    // Calculate the date for this cell
-                    const cellDate = new Date(gridStart);
-                    cellDate.setDate(cellDate.getDate() + week * 7 + day);
-                    
-                    const dateKey = cellDate.toISOString().split('T')[0];
-                    const dayData = dataByDate[dateKey];
-                    
-                    if (dayData) {
-                        cell.style.backgroundColor = interpolateColor(dayData.wti, minWti, maxWti);
-                        
-                        cell.addEventListener('mouseenter', (e) => {
-                            const tooltipText = `${formatDate(dayData.date)} — WTI ${dayData.wti} (${getWTIDescription(dayData.wti)})`;
-                            showTooltip(tooltip, e, tooltipText);
-                        });
-                        
-                        cell.addEventListener('mouseleave', () => {
-                            hideTooltip(tooltip);
-                        });
-                        
-                        cell.addEventListener('mousemove', (e) => {
-                            const tooltipText = `${formatDate(dayData.date)} — WTI ${dayData.wti} (${getWTIDescription(dayData.wti)})`;
-                            showTooltip(tooltip, e, tooltipText);
-                        });
-                    } else {
-                        cell.classList.add('empty');
-                    }
-                    
-                    heatmap.appendChild(cell);
-                }
-            }
-            
-            return { minWti, maxWti };
-        }
-
-        function renderBestWeeks(data, headlinerPeaks) {
-            headlinerPeaks = headlinerPeaks || {};
-
-            // Group data into ISO weeks
-            const weeks = {};
-            data.forEach(d => {
-                // Get Monday of this week as the week key
-                const day = new Date(d.date);
-                const dayOfWeek = day.getDay();
-                const monday = new Date(day);
-                monday.setDate(monday.getDate() - ((dayOfWeek + 6) % 7));
-                const weekKey = monday.toISOString().split('T')[0];
-                if (!weeks[weekKey]) {
-                    weeks[weekKey] = { start: monday, key: weekKey, wtiSum: 0, count: 0 };
-                }
-                weeks[weekKey].wtiSum += d.wti;
-                weeks[weekKey].count++;
-            });
-
-            // Compute averages and sort — only full weeks (5+ days)
-            const weekList = Object.values(weeks)
-                .filter(w => w.count >= 5)
-                .map(w => ({
-                    start: w.start,
-                    key: w.key,
-                    avgWti: Math.round(w.wtiSum / w.count)
-                }));
-
-            const formatWeek = (d) => {
-                return `Week of ${d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`;
-            };
-
-            // Best 5 weeks — show with WTI + description (these are the good ones)
-            const bestWeeks = [...weekList].sort((a, b) => a.avgWti - b.avgWti).slice(0, 5);
-            const bestList = document.getElementById('best-weeks-list');
-            bestList.innerHTML = '';
-            bestWeeks.forEach(week => {
-                const li = document.createElement('li');
-                li.innerHTML = `
-                    <span class="day-name">${formatWeek(week.start)}</span>
-                    <span>
-                        <span class="wti-value">WTI ${week.avgWti}</span>
-                        <span class="wti-description">(${getWTIDescription(week.avgWti)})</span>
-                    </span>
-                `;
-                bestList.appendChild(li);
-            });
-
-            // Worst 5 weeks — compact list with WTI (like best weeks)
-            const worstWeeks = [...weekList].sort((a, b) => b.avgWti - a.avgWti).slice(0, 5);
-            const worstList = document.getElementById('worst-weeks-list');
-            worstList.innerHTML = '';
-            worstWeeks.forEach(week => {
-                const li = document.createElement('li');
-                li.innerHTML = `
-                    <span class="day-name">${formatWeek(week.start)}</span>
-                    <span>
-                        <span class="wti-value" style="color: #ff6b8a;">WTI ${week.avgWti}</span>
-                    </span>
-                `;
-                worstList.appendChild(li);
-            });
-
-            // Render peak wait times in the right card (below WTI Insights)
-            const peakSection = document.getElementById('peak-waits-section');
-            peakSection.innerHTML = '';
-
-            // Only show if we have headliner data
-            const worstWithPeaks = worstWeeks.filter(w => headlinerPeaks[w.key] && headlinerPeaks[w.key].length > 0);
-            if (worstWithPeaks.length > 0) {
-                let html = `<div class="peak-waits-container">
-                    <h3>⚠️ Peak Wait Times</h3>
-                    <div class="peak-waits-intro">Expected peak waits during the busiest weeks:</div>`;
-
-                // Show top 3 busiest weeks with ride details
-                worstWithPeaks.slice(0, 3).forEach(week => {
-                    const rides = headlinerPeaks[week.key];
-                    const weekLabel = formatWeek(week.start);
-                    html += `<div class="peak-week-block">
-                        <div class="peak-week-label">${weekLabel}</div>
-                        <div class="peak-rides-row">
-                            ${rides.map(r => `<span><span class="ride-name">${r.ride}:</span> <span class="ride-wait">${r.peak} min</span></span>`).join('')}
-                        </div>
-                    </div>`;
-                });
-
-                html += `</div>`;
-                peakSection.innerHTML = html;
-            }
-        }
-
-        // Park-specific context for smarter insights
-        const PARK_CONTEXT = {
-            MK: { rides: "25+", note: "More attractions spread guests out, keeping per-ride waits moderate" },
-            EP: { rides: "15+", note: "World Showcase absorbs guests into dining and shopping, easing ride queues" },
-            HS: { rides: "10+", note: "Fewer attractions concentrate demand — headliners see the longest waits" },
-            AK: { rides: "10+", note: "Smaller ride roster means headliners like Flight of Passage drive WTI year-round" },
-            DL: { rides: "30+", note: "Highest ride count of any park helps distribute wait times" },
-            CA: { rides: "20+", note: "Radiator Springs Racers dominates — overall WTI tracks with this one ride" },
-            UF: { rides: "15+", note: "Express Pass availability keeps standby lines longer" },
-            IA: { rides: "15+", note: "Hagrid's and VelociCoaster anchor the WTI" },
-            EU: { rides: "20+", note: "Newest park — expect higher demand as guests explore" },
-            UH: { rides: "10+", note: "Compact park with heavy local attendance on weekends" },
-            TDL: { rides: "20+", note: "Exceptionally well-managed queues keep WTI lower than you'd expect" },
-            TDS: { rides: "15+", note: "Fantasy Springs expansion adds capacity but also demand" },
-        };
-
-        function renderCrowdInsights(data, minWti, maxWti) {
-            const insights = document.getElementById('crowd-insights');
-            const park = getQueryParam('park') || 'MK';
-            const parkCtx = PARK_CONTEXT[park] || {};
-            
-            const avgWti = Math.round(data.reduce((sum, d) => sum + d.wti, 0) / data.length);
-            const bestMonth = getBestMonth(data);
-            const worstMonth = getWorstMonth(data);
-            const spread = maxWti - minWti;
-            
-            // Generate a contextual summary
-            let summary = '';
-            if (parkCtx.note) {
-                summary = `<div style="margin-bottom: 15px; color: #b5bac1; font-size: 0.9rem; line-height: 1.4;">
-                    ${parkCtx.rides} attractions. ${parkCtx.note}.
-                </div>`;
-            }
-            
-            insights.innerHTML = `
-                ${summary}
-                <div style="margin-bottom: 12px;">
-                    <strong style="color: #ffffff;">Average WTI:</strong> 
-                    <span class="wti-value">${avgWti}</span>
-                    <span class="wti-description">(range: ${minWti}–${maxWti})</span>
-                </div>
-                <div style="margin-bottom: 12px;">
-                    <strong style="color: #ffffff;">Best Month:</strong> 
-                    <span style="color: #00d4ff;">${bestMonth}</span>
-                </div>
-                <div style="margin-bottom: 12px;">
-                    <strong style="color: #ffffff;">Busiest Month:</strong> 
-                    <span style="color: #ff6b6b;">${worstMonth}</span>
-                </div>
-                <div>
-                    <strong style="color: #ffffff;">Seasonal Spread:</strong> 
-                    <span style="color: #b5bac1;">${spread} WTI points${spread < 10 ? ' (consistent year-round)' : spread > 20 ? ' (highly seasonal)' : ''}</span>
-                </div>
-            `;
-        }
-
-        function getBestMonth(data) {
-            const monthAverages = {};
-            const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-            
-            data.forEach(d => {
-                const month = d.date.getMonth();
-                if (!monthAverages[month]) {
-                    monthAverages[month] = { sum: 0, count: 0 };
-                }
-                monthAverages[month].sum += d.wti;
-                monthAverages[month].count++;
-            });
-            
-            let bestMonth = 0;
-            let bestAvg = Infinity;
-            
-            Object.keys(monthAverages).forEach(month => {
-                const avg = monthAverages[month].sum / monthAverages[month].count;
-                if (avg < bestAvg) {
-                    bestAvg = avg;
-                    bestMonth = parseInt(month);
-                }
-            });
-            
-            return monthNames[bestMonth];
-        }
-
-        function getWorstMonth(data) {
-            const monthAverages = {};
-            const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-            
-            data.forEach(d => {
-                const month = d.date.getMonth();
-                if (!monthAverages[month]) {
-                    monthAverages[month] = { sum: 0, count: 0 };
-                }
-                monthAverages[month].sum += d.wti;
-                monthAverages[month].count++;
-            });
-            
-            let worstMonth = 0;
-            let worstAvg = -Infinity;
-            
-            Object.keys(monthAverages).forEach(month => {
-                const avg = monthAverages[month].sum / monthAverages[month].count;
-                if (avg > worstAvg) {
-                    worstAvg = avg;
-                    worstMonth = parseInt(month);
-                }
-            });
-            
-            return monthNames[worstMonth];
-        }
-
-        // Park navigation order
-        const PARK_ORDER = ['MK', 'EP', 'HS', 'AK', 'DL', 'CA', 'UF', 'IA', 'EU', 'UH', 'TDL', 'TDS'];
-
-        // Initialize the page
-        async function init() {
-            const park = getQueryParam('park') || 'MK';
-            const parkName = PARK_NAMES[park] || 'Magic Kingdom';
-            
-            // Set up prev/next park navigation
-            const parkIdx = PARK_ORDER.indexOf(park);
-            const prevIdx = parkIdx <= 0 ? PARK_ORDER.length - 1 : parkIdx - 1;
-            const nextIdx = parkIdx >= PARK_ORDER.length - 1 ? 0 : parkIdx + 1;
-            const prevPark = PARK_ORDER[prevIdx];
-            const nextPark = PARK_ORDER[nextIdx];
-            
-            document.getElementById('prev-park').href = `/year-view?park=${prevPark}`;
-            document.getElementById('prev-park-name').textContent = PARK_NAMES[prevPark];
-            document.getElementById('next-park').href = `/year-view?park=${nextPark}`;
-            document.getElementById('next-park-name').textContent = PARK_NAMES[nextPark];
-
-            // Generate park selector chips
-            const parkSelector = document.getElementById('park-selector');
-            parkSelector.innerHTML = '';
-            PARK_ORDER.forEach(parkCode => {
-                const chip = document.createElement('a');
-                chip.href = `/year-view?park=${parkCode}`;
-                chip.className = `park-chip${parkCode === park ? ' active' : ''}`;
-                chip.textContent = PARK_NAMES[parkCode];
-                chip.title = PARK_NAMES[parkCode];
-                parkSelector.appendChild(chip);
-            });
-
-            // Update page title and header
-            document.title = `${parkName} — Wait Time Index — HazeyData.ai`;
-            document.getElementById('park-title').textContent = parkName;
-            
-            // Fetch per-park distribution for color scaling
-            try {
-                const distResp = await fetch('/theme-park-crowd-report/year-view-data/distributions.json');
-                if (distResp.ok) {
-                    const allDist = await distResp.json();
-                    parkDistribution = allDist[park] || null;
-                    if (parkDistribution) {
-                        console.log(`Loaded ${park} distribution: p5=${parkDistribution.p5}, median=${parkDistribution.median}, p95=${parkDistribution.p95} (${parkDistribution.n_days} days of history)`);
-                    }
-                }
-            } catch (e) {
-                console.warn('Could not load distributions:', e.message);
-            }
-
-            // Try to fetch real data, fall back to sample data
-            let data;
-            let headlinerPeaks = {};
-            try {
-                const response = await fetch(`/theme-park-crowd-report/year-view-data/${park}.json`);
-                if (response.ok) {
-                    const json = await response.json();
-                    data = json.days.map(d => ({
-                        date: new Date(d.date + 'T00:00:00'),
-                        wti: Math.round(d.wti)
-                    }));
-                    headlinerPeaks = json.headliner_peaks || {};
-                } else {
-                    throw new Error('No data file');
-                }
-            } catch (e) {
-                // Fallback to sample data if JSON not available
-                console.warn('Using sample data (real data not available):', e.message);
-                const today = new Date();
-                today.setHours(0, 0, 0, 0);
-                data = generateSampleData(today);
-            }
-            
-            // Update date range from actual data
-            if (data.length > 0) {
-                const firstDate = data[0].date;
-                const lastDate = data[data.length - 1].date;
-                const dateRange = document.getElementById('date-range');
-                const fmt = { month: 'long', year: 'numeric' };
-                dateRange.textContent = `${firstDate.toLocaleDateString('en-US', fmt)} — ${lastDate.toLocaleDateString('en-US', fmt)}`;
-            }
-            
-            // Render components
-            const { minWti, maxWti } = renderHeatmap(data);
-            renderBestWeeks(data, headlinerPeaks);
-            renderCrowdInsights(data, minWti, maxWti);
-        }
-
-        // Start the app
-        document.addEventListener('DOMContentLoaded', init);
-    </script>
+  var param = new URLSearchParams(window.location.search).get('park');
+  var startIdx = param ? PARKS.findIndex(function (p) { return p.code.toUpperCase() === param.toUpperCase(); }) : 0;
+  loadPark(startIdx >= 0 ? startIdx : 0);
+})();
+</script>
 </body>
 </html>

@@ -269,8 +269,12 @@ test('no-JS redirect goes back to the referring allowlisted page, else home', as
   assert.equal(loc(res).origin + loc(res).pathname, `${ORIGIN}/`);
 });
 
-test('AC4 allowlist: home + 8 project slugs in one file', () => {
-  assert.equal(SOURCES.length, 9); assert.equal(new Set(SOURCES).size, 9); assert.ok(SOURCES.includes('project-8'));
+test('AC4 allowlist: home + 8 project slugs + TPCR Trip Planner in one file', () => {
+  assert.deepEqual(SOURCES, [
+    'hazeydata', 'openmillage', 'k12comp', 'agentwebindex', 'parkpermits',
+    'theme-park-crowd-report', 'tpcr-trip-planner', 'cdr', 'accord', 'project-8',
+  ]);
+  assert.equal(SOURCES.length, 10); assert.equal(new Set(SOURCES).size, 10); assert.ok(SOURCES.includes('project-8'));
 });
 
 test('AC12 middleware renders each status message server-side', () => {
@@ -355,8 +359,13 @@ const post = (env, m, fields, opts = {}) => handleSubscribe(req(fields, opts), e
 const kinds = (m) => m.calls.map((c) => c.kind);
 const sigLogs = (start) => logs.lines.slice(start).map((l) => JSON.parse(l)).filter((l) => l.evt === 'signup');
 
-test('B104 source map is exactly the three sources, tag = fixed name', () => {
-  assert.deepEqual(SOURCE_TAGS, { k12comp: 'k12comp', agentwebindex: 'agentwebindex', openmillage: 'openmillage' });
+test('B104 source map is exactly the four sources, tag = fixed name', () => {
+  assert.deepEqual(SOURCE_TAGS, {
+    k12comp: 'k12comp',
+    agentwebindex: 'agentwebindex',
+    openmillage: 'openmillage',
+    'tpcr-trip-planner': 'source=tpcr-trip-planner',
+  });
 });
 
 for (const src of TAGGED) {

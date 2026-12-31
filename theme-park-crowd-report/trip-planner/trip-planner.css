@@ -1,0 +1,380 @@
+/* TPCR Trip Planner — Daylight component styles (extends /theme-park-crowd-report/tpcr-daylight.css) */
+.tp-main { padding-bottom: 48px; }
+.tp-planner-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Controls */
+.tp-controls-grid {
+  display: grid;
+  gap: 24px;
+}
+.tp-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tp-label {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.tp-date-pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tp-date-pair > div { flex: 1 1 140px; min-width: 0; }
+.tp-date-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.tp-park-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tp-park-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 300ms var(--ease), border-color 300ms var(--ease);
+}
+.tp-park-chip:has(input:checked) {
+  background: var(--teal-tint);
+  border-color: var(--teal);
+  font-weight: 600;
+}
+.tp-park-chip input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--teal);
+}
+
+.tp-inline-msg {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--teal-tint);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+.tp-inline-error {
+  background: var(--error-bg);
+  color: var(--error);
+  border: 1px solid var(--error-border);
+}
+
+/* Loading skeleton */
+.tp-skeleton {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.tp-skeleton-bar {
+  height: 16px;
+  border-radius: 8px;
+  background: var(--chip-bg);
+}
+
+/* Small-multiples WTI chart card (Daylight + accessible contrast; preserves all test selectors) */
+.wti-chart-card {
+  margin: 0;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 20px 16px;
+  color: #333333;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.wti-mock-banner {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--teal-tint);
+  color: var(--teal);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+}
+.wti-chart-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.wti-kicker {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--teal);
+}
+.wti-chart-title {
+  font-family: var(--font-head);
+  font-size: 20px;
+  line-height: 28px;
+  color: var(--ink);
+}
+.wti-chart-subtitle {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink-2);
+}
+
+.wti-panels-wrap { display: flex; flex-direction: column; gap: 16px; }
+.wti-shared-days { display: none; }
+.wti-panels-grid { display: flex; flex-direction: column; gap: 24px; }
+.wti-panel { display: flex; flex-direction: column; gap: 8px; }
+.wti-panel-title {
+  font-family: var(--font-head);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.wti-axis-row, .wti-row {
+  display: grid;
+  grid-template-columns: 64px minmax(88px, 1fr) 152px;
+  gap: 8px;
+  align-items: center;
+}
+.wti-axis-row {
+  font-size: 12px;
+  line-height: 16px;
+  color: #666666;
+}
+.wti-axis-track { position: relative; padding-top: 18px; }
+.wti-ticks { position: relative; height: 16px; }
+.wti-tick {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  font-size: 12px;
+  line-height: 16px;
+  color: #666666;
+}
+.wti-axis-line {
+  height: 1px;
+  background: #BBBBBB;
+  width: 100%;
+}
+.wti-axis-val-spacer { font-size: 12px; color: #666666; }
+
+.wti-rows { display: flex; flex-direction: column; gap: 6px; }
+.wti-row { min-height: 28px; font-size: 13px; line-height: 18px; }
+.wti-day-cell { color: #333333; font-weight: 400; white-space: nowrap; }
+.wti-day-best { font-weight: 700; color: #333333; }
+.wti-plot-cell {
+  position: relative;
+  height: 20px;
+  display: flex;
+  align-items: center;
+}
+.wti-gridline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: #EFECE6;
+}
+.wti-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #0B5D63;
+  transform: translateX(-50%);
+}
+.wti-dot-best {
+  width: 10px;
+  height: 10px;
+  background: #0072B2;
+}
+.wti-val-cell {
+  color: #333333;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 16px;
+}
+.wti-val-best { font-weight: 700; color: #333333; }
+.wti-label-word { color: #4A5263; }
+.wti-best-word { color: #0072B2; font-weight: 700; }
+.wti-best-desktop { display: none; }
+.wti-missing-text, .wti-missing-val, .wti-panel-empty {
+  font-size: 12px;
+  color: #666666;
+}
+.wti-chart-footer {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.wti-confidence, .wti-source-line {
+  font-size: 12px;
+  line-height: 16px;
+  color: #4A5263;
+}
+
+/* Paid answer preview */
+.tp-paid-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.tp-paid-preview-badge {
+  display: inline-flex;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--chip-bg);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+.tp-paid-blur-wrap {
+  position: relative;
+  border-radius: 16px;
+  padding: 16px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.tp-paid-blur-content {
+  filter: blur(7px);
+  opacity: 0.45;
+  user-select: none;
+  pointer-events: none;
+}
+.tp-paid-blur-overlay {
+  position: relative;
+  z-index: 2;
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+}
+.tp-paid-blur-overlay p {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Free vs Paid */
+.tp-compare-grid {
+  display: grid;
+  gap: 16px;
+}
+.tp-compare-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.tp-compare-card ul {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--ink-2);
+}
+.tp-compare-card-paid {
+  border-color: var(--teal);
+  border-width: 2px;
+}
+
+/* Price actions */
+.tp-price-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+.tp-test-checkout-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.tp-test-checkout-wrap[hidden] { display: none; }
+
+/* FAQ */
+.tp-faq-list {
+  display: grid;
+  gap: 16px;
+}
+.tp-faq-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tp-faq-item p { color: var(--ink-2); }
+
+@media (min-width: 900px) {
+  .tp-controls-grid { grid-template-columns: 1fr 1.5fr; }
+  .wti-chart-card { padding: 32px; }
+  .wti-panels-wrap { flex-direction: row; align-items: flex-start; gap: 16px; }
+  .wti-shared-days {
+    display: flex;
+    flex-direction: column;
+    width: 72px;
+    flex: none;
+  }
+  .wti-panel-head-spacer { height: 32px; }
+  .wti-axis-spacer { height: 35px; margin-bottom: 8px; }
+  .wti-shared-day-row {
+    height: 34px;
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    color: #333333;
+  }
+  .wti-panels-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+  }
+  .wti-axis-row, .wti-row {
+    grid-template-columns: minmax(76px, 1fr) 156px;
+  }
+  .wti-axis-day-spacer, .wti-day-cell { display: none; }
+  .wti-row { height: 34px; min-height: 34px; }
+  .wti-rows { gap: 0; }
+  .wti-best-desktop { display: inline; }
+  .tp-compare-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+}

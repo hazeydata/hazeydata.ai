@@ -124,7 +124,7 @@ async function callBeehiiv(env, body, fetchImpl, timeoutMs) {
 }
 
 function createBody(email, source, utm, request) {
-  const body = { email, utm_source: source, reactivate_existing: false, send_welcome_email: false };
+  const body = { email, utm_source: source, reactivate_existing: false, send_welcome_email: source === 'tpcr-trip-planner' };
   if (utm.utm_medium) body.utm_medium = utm.utm_medium;
   if (utm.utm_campaign) body.utm_campaign = utm.utm_campaign;
   if (utm.utm_source) body.utm_content = utm.utm_source; // R1: incoming utm_source -> utm_content
@@ -180,7 +180,8 @@ export async function handleSubscribe(request, env, opts = {}) {
     return new Response('Method Not Allowed', { status: 405, headers: { Allow: 'POST, OPTIONS' } });
   }
   const origin = request.headers.get('Origin');
-  if (!origin || !ALLOWED_ORIGINS.includes(origin)) {
+  const isPreviewHost = typeof origin === 'string' && /^https:\/\/[a-z0-9-]+\.hazeydata\.pages\.dev$/i.test(origin);
+  if (!origin || (!ALLOWED_ORIGINS.includes(origin) && !isPreviewHost)) {
     log('forbidden_origin', null, null);
     return new Response('Forbidden', { status: 403 });
   }
@@ -203,6 +204,21 @@ export async function handleSubscribe(request, env, opts = {}) {
   for (const k of ['utm_source', 'utm_medium', 'utm_campaign']) {
     const v = String(form.get(k) || '');
     utm[k] = UTM_RE.test(v) ? v : null;
+  }
+
+  // Preview-only dry-run for tpcr-trip-planner on *.hazeydata.pages.dev when secrets/D1 are unbound:
+  // never calls Beehiiv, never sends email, never writes production D1.
+  if (isPreviewHost && source === 'tpcr-trip-planner' && !env.SIGNUPS && !env.BEEHIIV_API_KEY) {
+    log('subscribed', source, null, null);
+    return new Response(JSON.stringify({ status: 'subscribed', dry_run: true }), {
+      status: 200,
+      headers: {
+        'Content-Type': 'application/json',
+        'Cache-Control': 'no-store',
+        'Access-Control-Allow-Origin': origin,
+        Vary: 'Origin',
+      },
+    });
   }
 
   // AC21/AC24/AC25: store first. Unique email (lowercased) dedupes; a write failure is the only 502.

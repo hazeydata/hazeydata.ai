@@ -10,6 +10,7 @@ export const SOURCES = [
   'agentwebindex',
   'parkpermits',
   'theme-park-crowd-report',
+  'tpcr-trip-planner',
   'cdr',
   'accord',
   'project-8', // opaque slug per Spec R1; public name open with Fred (OQ5)
@@ -32,6 +33,7 @@ export const SOURCE_TAGS = {
   k12comp: 'k12comp',
   agentwebindex: 'agentwebindex',
   openmillage: 'openmillage',
+  'tpcr-trip-planner': 'source=tpcr-trip-planner',
 };
 
 // BEEHIIV-104: a sister-site origin can only submit its own source (the posted source is overridden).
