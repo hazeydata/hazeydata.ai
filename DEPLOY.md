@@ -59,3 +59,12 @@ The workflow applies `migrations/0001_signups.sql` (tables `signups` and `signup
 ## SSD product site
 
 School Schedules Database sells at **https://schoolschedulesdatabase.com**. Paths under `/ssd` on this repo 301 there — do not rebuild a parallel funnel here.
+
+## TPCR Trip Planner preview (TPCR-JAN-01)
+
+- Page: `theme-park-crowd-report/trip-planner/` (served at `/theme-park-crowd-report/trip-planner`).
+- Old pricing page (`theme-park-crowd-report/pricing.html`) is retired and 301-redirects to `/theme-park-crowd-report/trip-planner` via `_redirects` and a fallback HTML redirect stub.
+- Production builds (`bash scripts/build-public-site.sh`) keep `previewCheckout: false` so the internal "Try test checkout" button never renders in production.
+- Internal preview builds run `TPCR_PREVIEW=1 bash scripts/build-public-site.sh <out_dir>` and deploy to a non-master Cloudflare Pages preview branch (`--branch=<preview-branch>`).
+- Test checkout endpoint `POST /api/trip-planner-checkout` reads only `STRIPE_TEST_SECRET_KEY` (`sk_test_...`) and `STRIPE_TEST_PRICE_ID` and refuses any non-test key.
+- Waitlist posts `FormData` (`source=tpcr-trip-planner`) to `POST /api/subscribe`, which forwards to Beehiiv with `send_welcome_email: true` and tag `source=tpcr-trip-planner` in production, and runs as a no-email dry-run on `*.hazeydata.pages.dev` preview hosts when secrets/D1 are unbound.
