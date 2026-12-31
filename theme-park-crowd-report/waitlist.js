@@ -33,7 +33,7 @@
           body: fd
         });
         var data = await res.json().catch(function () { return {}; });
-        if (res.ok && (data.status === 'subscribed' || data.status === 'pending_confirmation' || data.status === 'duplicate' || data.status === 'ok')) {
+        if (res.ok && (data.status === 'subscribed' || data.status === 'pending_confirmation' || data.status === 'already_subscribed' || data.status === 'duplicate' || data.status === 'ok')) {
           status.dataset.state = 'ok';
           status.textContent = confirmText;
           input.value = '';

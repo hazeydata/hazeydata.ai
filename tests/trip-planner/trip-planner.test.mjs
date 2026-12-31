@@ -184,7 +184,9 @@ test('Trip Planner HTML has no price other than $29.99/yr, no {{...}} placeholde
   const dollarMatches = html.match(/\$\d+(?:\.\d+)?(?:\/\w+)?/g) || [];
   assert.deepEqual(dollarMatches, ['$29.99/yr']);
   assert.equal(html.includes('{{'), false);
-  assert.equal(html.includes('[TERMS: Fred at go-live]'), true);
+  for (const file of ['pricing.html', 'theme-park-crowd-report/pricing.html', 'theme-park-crowd-report/trip-planner/index.html', 'theme-park-crowd-report/trip-planner/copy.js']) {
+    assert.doesNotMatch(fs.readFileSync(path.join(ROOT, file), 'utf8'), /\[TERMS:|Fred at go-live/);
+  }
 
   const pricingHtml = fs.readFileSync(path.join(ROOT, 'theme-park-crowd-report/pricing.html'), 'utf8');
   assert.equal(pricingHtml.includes('$4.99'), false);

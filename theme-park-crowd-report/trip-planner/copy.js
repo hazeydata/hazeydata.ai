@@ -57,10 +57,6 @@ export const TRIP_PLANNER_COPY = {
       q: 'When does the Trip Planner launch?',
       a: 'Coming January 2027.',
     },
-    {
-      q: 'Can I cancel or get a refund?',
-      a: 'Cancellation: [TERMS: Fred at go-live] Refunds: [TERMS: Fred at go-live]',
-    },
   ],
   waitlist: {
     buttonLabel: 'Join the waitlist',
