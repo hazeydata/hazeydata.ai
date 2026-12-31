@@ -1,0 +1,165 @@
+{
+  "snapshot_time": "2026-12-06T06:13:36.344572-05:00",
+  "start": "2026-12-08",
+  "end": "2026-12-12",
+  "cutoffs": {
+    "MK": {
+      "q33_3": 14.7,
+      "q66_7": 16.7
+    },
+    "EP": {
+      "q33_3": 19.8,
+      "q66_7": 22.5
+    },
+    "HS": {
+      "q33_3": 22.233333333333334,
+      "q66_7": 25.7
+    },
+    "AK": {
+      "q33_3": 22.9,
+      "q66_7": 27.9
+    }
+  },
+  "rows": [
+    {
+      "park": "MK",
+      "park_name": "Magic Kingdom",
+      "date": "2026-12-08",
+      "forecast_value": 13.4,
+      "snapshot_time": "2026-12-06T06:13:36.344572-05:00"
+    },
+    {
+      "park": "MK",
+      "park_name": "Magic Kingdom",
+      "date": "2026-12-09",
+      "forecast_value": 14.5,
+      "snapshot_time": "2026-12-06T06:13:36.344572-05:00"
+    },
+    {
+      "park": "MK",
+      "park_name": "Magic Kingdom",
+      "date": "2026-12-10",
+      "forecast_value": 12.9,
+      "snapshot_time": "2026-12-06T06:13:36.344572-05:00"
+    },
+    {
+      "park": "MK",
+      "park_name": "Magic Kingdom",
+      "date": "2026-12-11",
+      "forecast_value": 13.9,
+      "snapshot_time": "2026-12-06T06:13:36.344572-05:00"
+    },
+    {
+      "park": "MK",
+      "park_name": "Magic Kingdom",
+      "date": "2026-12-12",
+      "forecast_value": 16.3,
+      "snapshot_time": "2026-12-06T06:13:36.344572-05:00"
+    },
+    {
+      "park": "EP",
+      "park_name": "EPCOT",
+      "date": "2026-12-08",
+      "forecast_value": 19.8,
+      "snapshot_time": "2026-12-06T06:13:36.344572-05:00"
+    },
+    {
+      "park": "EP",
+      "park_name": "EPCOT",
+      "date": "2026-12-09",
+      "forecast_value": 19.0,
+      "snapshot_time": "2026-12-06T06:13:36.344572-05:00"
+    },
+    {
+      "park": "EP",
+      "park_name": "EPCOT",
+      "date": "2026-12-10",
+      "forecast_value": 20.3,
+      "snapshot_time": "2026-12-06T06:13:36.344572-05:00"
+    },
+    {
+      "park": "EP",
+      "park_name": "EPCOT",
+      "date": "2026-12-11",
+      "forecast_value": 22.6,
+      "snapshot_time": "2026-12-06T06:13:36.344572-05:00"
+    },
+    {
+      "park": "EP",
+      "park_name": "EPCOT",
+      "date": "2026-12-12",
+      "forecast_value": 23.4,
+      "snapshot_time": "2026-12-06T06:13:36.344572-05:00"
+    },
+    {
+      "park": "HS",
+      "park_name": "Hollywood Studios",
+      "date": "2026-12-08",
+      "forecast_value": 24.3,
+      "snapshot_time": "2026-12-06T06:13:36.344572-05:00"
+    },
+    {
+      "park": "HS",
+      "park_name": "Hollywood Studios",
+      "date": "2026-12-09",
+      "forecast_value": 20.5,
+      "snapshot_time": "2026-12-06T06:13:36.344572-05:00"
+    },
+    {
+      "park": "HS",
+      "park_name": "Hollywood Studios",
+      "date": "2026-12-10",
+      "forecast_value": 24.9,
+      "snapshot_time": "2026-12-06T06:13:36.344572-05:00"
+    },
+    {
+      "park": "HS",
+      "park_name": "Hollywood Studios",
+      "date": "2026-12-11",
+      "forecast_value": 27.2,
+      "snapshot_time": "2026-12-06T06:13:36.344572-05:00"
+    },
+    {
+      "park": "HS",
+      "park_name": "Hollywood Studios",
+      "date": "2026-12-12",
+      "forecast_value": 24.7,
+      "snapshot_time": "2026-12-06T06:13:36.344572-05:00"
+    },
+    {
+      "park": "AK",
+      "park_name": "Animal Kingdom",
+      "date": "2026-12-08",
+      "forecast_value": 20.2,
+      "snapshot_time": "2026-12-06T06:13:36.344572-05:00"
+    },
+    {
+      "park": "AK",
+      "park_name": "Animal Kingdom",
+      "date": "2026-12-09",
+      "forecast_value": 18.5,
+      "snapshot_time": "2026-12-06T06:13:36.344572-05:00"
+    },
+    {
+      "park": "AK",
+      "park_name": "Animal Kingdom",
+      "date": "2026-12-10",
+      "forecast_value": 21.0,
+      "snapshot_time": "2026-12-06T06:13:36.344572-05:00"
+    },
+    {
+      "park": "AK",
+      "park_name": "Animal Kingdom",
+      "date": "2026-12-11",
+      "forecast_value": 26.1,
+      "snapshot_time": "2026-12-06T06:13:36.344572-05:00"
+    },
+    {
+      "park": "AK",
+      "park_name": "Animal Kingdom",
+      "date": "2026-12-12",
+      "forecast_value": 25.7,
+      "snapshot_time": "2026-12-06T06:13:36.344572-05:00"
+    }
+  ]
+}

@@ -36,4 +36,8 @@ for f in sys.stdin.buffer.read().split(b"\0"):
 ' > "$list"
 tar --null -T "$list" -cf - | tar -xf - -C "$OUT"
 count="$(tr -cd '\0' < "$list" | wc -c)"
+if [ "${TPCR_PREVIEW:-0}" = "1" ] && [ -f "$OUT/theme-park-crowd-report/trip-planner/config.js" ]; then
+  sed -i 's/previewCheckout: false/previewCheckout: true/' "$OUT/theme-park-crowd-report/trip-planner/config.js"
+  echo "Enabled TPCR preview checkout flag in $OUT/theme-park-crowd-report/trip-planner/config.js"
+fi
 echo "Built $count files into $OUT"
