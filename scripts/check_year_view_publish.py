@@ -16,6 +16,7 @@ distributions.json is not one of them.
 import argparse
 import json
 import math
+import stat
 import subprocess
 import sys
 from datetime import date, datetime, timedelta
@@ -30,6 +31,53 @@ TOP_KEYS = ["park_code", "park_name", "generated", "days", "headliner_peaks"]
 WTI_MAX = 100.0
 PEAK_MAX = 600
 
+
+MAX_FILE_BYTES = 64 * 1024  # Real files are about 13.5 KB; leaves nearly 5x headroom.
+
+
+def local_file_error(root, rel):
+    root = Path(root)
+    path = root / rel
+    current = root
+    for part in Path(rel).parts:
+        current = current / part
+        if current.is_symlink():
+            return f"{rel}: symlink not allowed"
+    try:
+        info = path.lstat()
+    except FileNotFoundError:
+        return f"missing {rel}"
+    if not stat.S_ISREG(info.st_mode):
+        return f"{rel}: not a regular file"
+    if info.st_mode & 0o111:
+        return f"{rel}: executable file not allowed"
+    if info.st_size > MAX_FILE_BYTES:
+        return f"{rel}: {info.st_size} bytes exceeds limit of {MAX_FILE_BYTES}"
+    return None
+
+def git_file_errors(root, rev):
+    out = subprocess.run(
+        ["git", "-C", str(root), "ls-tree", "-r", "-l", "-z", rev, "--", *sorted(TARGETS)],
+        capture_output=True, text=True, check=True,
+    ).stdout
+    found = {}
+    for item in out.split("\0"):
+        if item:
+            meta, path = item.split("\t", 1)
+            found[path] = meta.split()
+    errors = []
+    for path in sorted(TARGETS):
+        if path not in found:
+            errors.append(f"missing {path} in {rev}")
+            continue
+        mode, kind, _, size = found[path]
+        if mode == "120000":
+            errors.append(f"{path}: symlink not allowed")
+        elif mode != "100644" or kind != "blob":
+            errors.append(f"{path}: file mode {mode} not allowed; expected 100644")
+        elif int(size) > MAX_FILE_BYTES:
+            errors.append(f"{path}: {size} bytes exceeds limit of {MAX_FILE_BYTES}")
+    return errors
 
 def number(v):
     return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
@@ -98,8 +146,9 @@ def check_data(root, today):
         copies = []
         for d in SITE_DIRS:
             path = root / d / f"{park}.json"
-            if not path.is_file():
-                errors.append(f"missing {d}/{park}.json")
+            error = local_file_error(root, f"{d}/{park}.json")
+            if error:
+                errors.append(error)
                 continue
             copies.append(path.read_bytes())
         if len(copies) == 2 and copies[0] != copies[1]:
@@ -124,8 +173,20 @@ def check_diff(root, base, head):
     ).stdout.split("\n")
     changed = [p for p in out if p]
     extra = sorted(set(changed) - TARGETS)
-    if extra:
-        return [f"changes outside the 24 year-view files: {', '.join(extra)}"]
+    errors = [f"changes outside the 24 year-view files: {', '.join(extra)}"] if extra else []
+    errors += git_file_errors(root, head)
+    raw = subprocess.run(
+        ["git", "-C", str(root), "diff", "--raw", "--no-renames", "--no-abbrev", "-z", merge_base, head],
+        capture_output=True, text=True, check=True,
+    ).stdout.split("\0")
+    for i in range(0, len(raw) - 1, 2):
+        meta, path = raw[i].split(), raw[i + 1]
+        if path in TARGETS and (meta[:2] != [":100644", "100644"] or meta[-1] != "M"):
+            error = f"{path}: only modifications of regular 100644 files are allowed"
+            if error not in errors:
+                errors.append(error)
+    if errors:
+        return errors
     print(f"diff OK: {len(changed)} files changed, all within the 24 year-view files")
     return []
 

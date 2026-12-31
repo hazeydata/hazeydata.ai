@@ -15,6 +15,15 @@ name: Year-view publish check
 #   be limited to one branch.
 # - The repo setting "Allow GitHub Actions to create and approve pull requests"
 #   must be enabled so this workflow can open pull requests.
+#
+# Enable in this order, only after Fred approves through chief:
+# 1. Create the ruleset on master: require pull requests, block force pushes and deletions, and give no bypass to the Mac Mini token or to GitHub Actions. A push to year-view-publish runs that branch's own workflow file, so this ruleset is what stops a changed workflow from writing to master.
+# 2. Create the fine-grained token for hazeydata/hazeydata.ai only, with Contents read and write. Store it for this job only, never in the remote URL or git config, and do not reuse the Mac Mini's gh login.
+# 3. Turn on the Actions setting that lets workflows create pull requests.
+# 4. Create the dedicated site clone on the Mac Mini and install the launchd plist in dry-run mode.
+# 5. Add --push and TPCR_YEAR_VIEW_PUBLISH=on only after a clean dry run on the Mac Mini. The deploy card must cite that passing dry run.
+#
+# Chief must read back the master ruleset (step 1) and the Actions pull-request setting (step 3), because the quality-gate reviewer received 403 when trying to read them.
 
 on:
   push:
